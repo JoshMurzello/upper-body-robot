@@ -92,8 +92,8 @@ function reset(){
  az=p?-.65:-.58;el=p?.39:.21; zoom=1;
  $("#readout").textContent=p?p.size.join(" × ")+" mm · STL bounds":"20 printed parts";
  $("#note").textContent=p?p.note:"Select a part to inspect it. Drives and rails show fit only.";
- $("#cad").href=prefix+"CAD/"+(p?"STEP/"+p.stem:"Right-arm-V5-L")+".step";
- $("#mesh").href=prefix+(p?"Models/"+p.stem+".stl":"CAD/Right-arm-V5-L.f3d");
+ $("#cad").href=prefix+(p?"STEP/"+p.stem:"Assembly/Right-arm-V5-L")+".step";
+ $("#mesh").href=prefix+(p?"STL/"+p.stem+".stl":"Assembly/Right-arm-V5-L.f3d");
  $("#mesh").textContent=p?"STL":"Fusion";
  if(prefix)for(const a of document.links){a.target="_blank";a.rel="noopener"}
  draw()

@@ -6,57 +6,47 @@
 @media(max-width:750px){main{display:block;padding:0 5%}nav{position:static;padding-top:24px}nav b{margin-bottom:8px}nav a{display:inline-block;margin-right:14px;padding:5px 0;border:none;font-size:14px}section{padding:32px 0}iframe{height:490px}th,td{padding:8px}}
 @media print{nav,.top,iframe{display:none}section{break-before:page}main{display:block}body{font-size:10pt;background:white}pre{white-space:pre-wrap}.scroll{overflow:visible}table,#parts table{min-width:0;font-size:8pt}tr{break-inside:avoid}}
 </style>
-<main><nav aria-label="Sections"><b>Build manual</b><a href="#start">Start</a><a href="#parts">Parts list</a><a href="#build">Assembly</a><a href="#safety">Wiring & safety</a><a href="#pi">Pi setup</a><a href="#software">Software</a><a href="#api">API</a><a href="#validation">Validation</a><a href="hardware/Explore.html">Full viewer ↗</a><a href="hardware/Single-arm-BOM.xlsx">Excel BOM ↓</a></nav><article><section id="start"><small>RIGHT ARM &nbsp;/&nbsp; V5-L &nbsp; • &nbsp; START</small><h1>Upper Body Robot</h1>
+<main><nav aria-label="Sections"><b>Build manual</b><a href="#start">Start</a><a href="#parts">Parts list</a><a href="#build">Assembly</a><a href="#safety">Wiring & safety</a><a href="#pi">Pi setup</a><a href="#software">Software</a><a href="#api">API</a><a href="#validation">Validation</a><a href="CAD-Files/Explore.html">Full viewer ↗</a><a href="General/Single-arm-BOM.xlsx">Excel BOM ↓</a></nav><article><section id="start"><small>RIGHT ARM &nbsp;/&nbsp; V5-L &nbsp; • &nbsp; START</small><h1>Upper Body Robot</h1>
 <p>A stationary right arm that replays a pickup from one recorded demonstration. Three RobStride 02 actuators position the arm. Three servos orient the wrist and a fourth closes two rack-driven jaws. A Raspberry Pi 5 handles the joints. A Mac records the demonstration and checks the path against two modeled shelves.</p>
-<p><a href="https://github.com/JoshMurzello/upper-body-robot/releases/download/v0.1.0/upper_body_robot_handoff.zip">Download the full ZIP</a> · <a href="https://github.com/JoshMurzello/upper-body-robot/releases/download/v0.1.0/V5-L-CAD.zip">CAD only</a> · <a href="https://github.com/JoshMurzello/upper-body-robot/releases/download/v0.1.0/V5-L-STLs.zip">20 STLs</a> · <a href="https://www.joshmurzello.com/robot/v0.1.0/">Online manual</a></p>
-<p><a href="#build">Build the arm</a> · <a href="#parts">Buy parts</a> · <a href="#software">Try a recording</a> · <a href="#pi">Set up the Pi</a> · <a href="#safety">Review safety</a></p>
-<iframe src="hardware/Explore.html" title="3D part explorer"></iframe>
-
-
-
-<p><strong>Explore the parts.</strong> Extract the ZIP and open <a href="hardware/Explore.html">hardware/Explore.html</a> in a WebGL 2 browser. Drag to rotate. Choose a part to see its dimensions and get its STEP or STL file. The viewer works offline. GitHub displays the HTML source.</p>
-<h2>Try a pickup without a robot</h2>
-<p>Use Python 3.12 in the extracted folder. This example reads the complete 47-second motion and checks it as fast as the computer allows. No camera, controller or network connection is needed after installation.</p>
-<pre><code class="language-sh">python3.12 -m venv .venv-sim
-.venv-sim/bin/python -m pip install -r mac/simulation/requirements.txt
-.venv-sim/bin/python mac/simulation/twin/replay_trial.py sample_data/trials/red_screwdriver/20261224-020006
-</code></pre>
-<p>Expect 944 frames, a nominal first-shelf gap of 62.01 mm and a minimum of 28.27 mm across three alignments. The model holds the wrist and jaws fixed and omits the screwdriver. A passing result only describes the sampled geometry. Read the <a href="#validation">test results and limitations</a> before interpreting those numbers.</p>
-<h2>Choose a starting point</h2>
+<p><a href="https://github.com/JoshMurzello/upper-body-robot/archive/refs/heads/main.zip"><strong>Download this project</strong></a> · <a href="https://www.joshmurzello.com/humanoid-robot.html">Explore the arm in 3D</a> · <a href="https://github.com/JoshMurzello/upper-body-robot/releases/download/v0.1.0/V5-L-CAD.zip">Fusion and STEP ZIP</a> · <a href="https://github.com/JoshMurzello/upper-body-robot/releases/download/v0.1.0/V5-L-STLs.zip">20 STLs ZIP</a></p>
+<h2>Find your files</h2>
 <div class="scroll"><table>
 <thead>
 <tr>
-<th>Goal</th>
-<th>Files and first step</th>
+<th>Folder</th>
+<th>Start here</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Check a printer and fastener kit</td>
-<td>Start with <a href="hardware/Fit/01-J2-quick-fit.3mf">the single-pocket test</a>. Open the <a href="hardware/Fit/Fit-guide.html">illustrated fit guide</a> locally.</td>
+<td><a href="General/"><strong>General</strong></a></td>
+<td><a href="#parts">Parts list</a>, <a href="General/Single-arm-BOM.xlsx">Excel BOM</a>, <a href="#build">assembly</a>, <a href="#safety">wiring and safety</a></td>
 </tr>
 <tr>
-<td>Make a first arm</td>
-<td>Use <a href="hardware/Single-arm-BOM.xlsx">the workbook</a> and <a href="hardware/Models/">all 20 STLs</a>. The reprint plates alone cover 11.</td>
+<td><a href="CAD-Files/"><strong>CAD Files</strong></a></td>
+<td><a href="CAD-Files/Assembly/">Fusion and STEP assembly</a>, <a href="CAD-Files/STEP/">individual STEP files</a>, <a href="CAD-Files/STL/">STLs</a>, <a href="CAD-Files/Plates/">print plates</a>, <a href="CAD-Files/Fit/">fit tests</a></td>
 </tr>
 <tr>
-<td>Modify a part</td>
-<td>Get the <a href="hardware/CAD/Right-arm-V5-L.f3d">Fusion solids</a>, <a href="hardware/CAD/Right-arm-V5-L.step">combined STEP</a> or <a href="hardware/CAD/STEP/">individual STEP files</a>.</td>
-</tr>
-<tr>
-<td>Learn the controller</td>
-<td>Try the <a href="#pi">simulated jog panel</a> with just Flask.</td>
-</tr>
-<tr>
-<td>Teach a new movement</td>
-<td><a href="#software">Record one trial, mark events, smooth and inspect</a>.</td>
+<td><a href="Software-Firmware/"><strong>Software &amp; Firmware</strong></a></td>
+<td><a href="Software-Firmware/pi/arm_jog/">Pi controller</a>, <a href="Software-Firmware/mac/vision/">vision</a>, <a href="Software-Firmware/mac/simulation/">simulation</a>, <a href="Software-Firmware/sample_data/trials/red_screwdriver/">sample recordings</a></td>
 </tr>
 </tbody></table></div>
+<iframe src="CAD-Files/Explore.html" title="3D part explorer"></iframe>
+
+<p><strong>Building your first arm?</strong> Try the <a href="CAD-Files/Fit/01-J2-quick-fit.3mf">single-pocket fit test</a> before printing all 20 parts. The two reprint plates cover 11 parts. Add the W2 carrier once and parts 13–20 for a complete set.</p>
+<h2>Try a pickup without a robot</h2>
+<p>Use Python 3.12 in the extracted folder. This example reads the complete 47-second motion and checks it as fast as the computer allows. No camera, controller or network connection is needed after installation.</p>
+<pre><code class="language-sh">python3.12 -m venv .venv-sim
+.venv-sim/bin/python -m pip install -r Software-Firmware/mac/simulation/requirements.txt
+.venv-sim/bin/python Software-Firmware/mac/simulation/twin/replay_trial.py Software-Firmware/sample_data/trials/red_screwdriver/20261224-020006
+</code></pre>
+<p>Expect 944 frames, a nominal first-shelf gap of 62.01 mm and a minimum of 28.27 mm across three alignments. The model holds the wrist and jaws fixed and omits the screwdriver. A passing result only describes the sampled geometry. Read the <a href="#validation">test results and limitations</a> before interpreting those numbers.</p>
+<p>Next, try the <a href="#pi">simulated jog panel</a> or <a href="#software">record a demonstration</a>. Run the commands from the folder that contains this README. If you downloaded <a href="https://github.com/JoshMurzello/upper-body-robot/releases/tag/v0.1.0">v0.1.0</a>, use its <a href="https://www.joshmurzello.com/robot/v0.1.0/">matching manual</a> for the earlier folder paths.</p>
 <h2>What worked on the bench</h2>
 <p>At 0.75× playback the arm picked up and placed the screwdriver once in three attempts. The round handle slipped twice. The next mechanical test is a pair of V-groove jaw pads with a high-friction surface. The next vision steps are a Pi Camera 3 snapshot or MJPEG worker and OpenCV checks that confirm grasp before lift and release before retreat. Those checks are still planned. Playback today is open-loop at the task level.</p>
 <p><strong>Prototype status.</strong> The hardware files describe V5-L. The shelf experiment uses an earlier arm model. The code defaults to simulation and offline checks. Space in the jog page requests RS02 disable only. Use independent physical protection and read <a href="#safety">Safety</a> before hardware work.</p>
 <p>For version history, asset origins, file checks and test commands see <a href="#validation">Validation</a>.</p>
 <h2>Licenses and credit</h2>
-<p>The <a href="LICENSES/MIT.txt">MIT License</a> covers the software. <a href="LICENSES/CC-BY-4.0.txt">CC BY 4.0</a> covers the CAD, print files, models, documentation, bill of materials and sample data. See the <a href="LICENSE">licensing details</a> for mixed files and third-party materials.</p>
+<p>The <a href="General/Licenses/MIT.txt">MIT License</a> covers the software. <a href="General/Licenses/CC-BY-4.0.txt">CC BY 4.0</a> covers the CAD, print files, models, documentation, bill of materials and sample data. See the <a href="LICENSE">licensing details</a> for mixed files and third-party materials.</p>
 <p>Suggested credit for the design and guides</p>
 <blockquote>
 <p><a href="https://github.com/JoshMurzello/upper-body-robot">Upper Body Robot, V5-L right arm</a> by Josh Murzello (2026), licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
@@ -65,7 +55,7 @@
 <a class="top" href="#start">Back to top ↑</a></section><section id="parts"><small>RIGHT ARM &nbsp;/&nbsp; V5-L &nbsp; • &nbsp; PARTS LIST</small><h1>Single right arm bill of materials</h1>
 <p>The assembled arm used three RobStride 02 actuators and four Miuzei servos. The December 20 V5-L revision keeps the wrist, gripper and base. It changes the mounts, links, controller cover and cable routing. Hardware marked <strong>V5-L design</strong> comes from the CAD assembly. The final installed count has not been checked.</p>
 <p><strong>Link labels</strong> distinguish product pages, matching packs, examples and searches. The workbook includes two historical three-motor batch costs in USD. Only one set is needed and neither price covers a complete arm. Pack quantities include spares. Count a kit only once.</p>
-<p><a href="#build">Build guide</a> / <a href="hardware/Explore.html">Offline parts viewer</a> / <a href="hardware/Single-arm-BOM.xlsx">Excel workbook</a> / <a href="hardware/Four-arm-mounts.html">Four link connections and assembly sequence</a></p>
+<p><a href="#build">Build guide</a> / <a href="CAD-Files/Explore.html">Offline parts viewer</a> / <a href="General/Single-arm-BOM.xlsx">Excel workbook</a> / <a href="General/Four-arm-mounts.html">Four link connections and assembly sequence</a></p>
 <h2>Actuators and electronics</h2>
 <div class="scroll"><table>
 <thead>
@@ -508,7 +498,7 @@
 </tr>
 </tbody></table></div>
 <h2>Printed parts</h2>
-<p>The right arm uses 11 pieces in the revised two-plate project, one removable W2 insert and eight retained parts. The <a href="hardware/Models/">individual STL files</a> use millimeters. Each file contains one mesh. Review orientation and supports in your slicer. Plate 1 and plate 2 together use an estimated 381.52 g of PLA, excluding W2, the retained pieces, supports and previous iterations. The slicer flagged cantilevers on the J1 mount and upper arm.</p>
+<p>The right arm uses 11 pieces in the revised two-plate project, one removable W2 insert and eight retained parts. The <a href="CAD-Files/STL/">individual STL files</a> use millimeters. Each file contains one mesh. Review orientation and supports in your slicer. Plate 1 and plate 2 together use an estimated 381.52 g of PLA, excluding W2, the retained pieces, supports and previous iterations. The slicer flagged cantilevers on the J1 mount and upper arm.</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -523,140 +513,140 @@
 <td>Central housing</td>
 <td align="right">1</td>
 <td>Reprint plate 1</td>
-<td><a href="hardware/Models/01-Central-housing.stl">STL 1</a></td>
+<td><a href="CAD-Files/STL/01-Central-housing.stl">STL 1</a></td>
 <td>Pi backing and Kinect mount are part of the housing.</td>
 </tr>
 <tr>
 <td>Right J1 mount</td>
 <td align="right">1</td>
 <td>Reprint plate 1</td>
-<td><a href="hardware/Models/02-Right-J1-mount.stl">STL 2</a></td>
+<td><a href="CAD-Files/STL/02-Right-J1-mount.stl">STL 2</a></td>
 <td>Shoulder socket on the stand.</td>
 </tr>
 <tr>
 <td>Pi 5 snap cover</td>
 <td align="right">1</td>
 <td>Reprint plate 1</td>
-<td><a href="hardware/Models/03-Pi-5-snap-cover.stl">STL 3</a></td>
+<td><a href="CAD-Files/STL/03-Pi-5-snap-cover.stl">STL 3</a></td>
 <td>Holds the controller at the stand.</td>
 </tr>
 <tr>
 <td>Upper J1 cable tray</td>
 <td align="right">1</td>
 <td>Reprint plate 1</td>
-<td><a href="hardware/Models/04-Upper-J1-cable-tray.stl">STL 4</a></td>
+<td><a href="CAD-Files/STL/04-Upper-J1-cable-tray.stl">STL 4</a></td>
 <td>Upper cable tie point.</td>
 </tr>
 <tr>
 <td>Lower J1 cable tray</td>
 <td align="right">1</td>
 <td>Reprint plate 1</td>
-<td><a href="hardware/Models/05-Lower-J1-cable-tray.stl">STL 5</a></td>
+<td><a href="CAD-Files/STL/05-Lower-J1-cable-tray.stl">STL 5</a></td>
 <td>Lower cable tie point.</td>
 </tr>
 <tr>
 <td>J2 mount</td>
 <td align="right">1</td>
 <td>Reprint plate 2</td>
-<td><a href="hardware/Models/06-J2-mount.stl">STL 6</a></td>
+<td><a href="CAD-Files/STL/06-J2-mount.stl">STL 6</a></td>
 <td>Connects the J1 output to the J2 case.</td>
 </tr>
 <tr>
 <td>J2 connection</td>
 <td align="right">1</td>
 <td>Reprint plate 2</td>
-<td><a href="hardware/Models/07-J2-connection.stl">STL 7</a></td>
+<td><a href="CAD-Files/STL/07-J2-connection.stl">STL 7</a></td>
 <td>Attaches the J2 output to the upper arm.</td>
 </tr>
 <tr>
 <td>Upper arm</td>
 <td align="right">1</td>
 <td>Reprint plate 2</td>
-<td><a href="hardware/Models/08-Upper-arm.stl">STL 8</a></td>
+<td><a href="CAD-Files/STL/08-Upper-arm.stl">STL 8</a></td>
 <td>Five rows of hexagonal openings.</td>
 </tr>
 <tr>
 <td>J3 mount</td>
 <td align="right">1</td>
 <td>Reprint plate 2</td>
-<td><a href="hardware/Models/09-J3-mount.stl">STL 9</a></td>
+<td><a href="CAD-Files/STL/09-J3-mount.stl">STL 9</a></td>
 <td>Elbow socket at the end of the upper arm.</td>
 </tr>
 <tr>
 <td>J3 connection</td>
 <td align="right">1</td>
 <td>Reprint plate 2</td>
-<td><a href="hardware/Models/10-J3-connection.stl">STL 10</a></td>
+<td><a href="CAD-Files/STL/10-J3-connection.stl">STL 10</a></td>
 <td>Connects the elbow output to the forearm.</td>
 </tr>
 <tr>
 <td>Forearm</td>
 <td align="right">1</td>
 <td>Reprint plate 2</td>
-<td><a href="hardware/Models/11-Forearm.stl">STL 11</a></td>
+<td><a href="CAD-Files/STL/11-Forearm.stl">STL 11</a></td>
 <td>Four rows of hexagonal openings.</td>
 </tr>
 <tr>
 <td>W2 wrist nut carrier</td>
 <td align="right">1</td>
 <td>Wrist fit test</td>
-<td><a href="hardware/Models/12-W2-wrist-nut-carrier.stl">STL 12</a></td>
+<td><a href="CAD-Files/STL/12-W2-wrist-nut-carrier.stl">STL 12</a></td>
 <td>Use the full-size W2 insert once. W1 and W3 are test pieces.</td>
 </tr>
 <tr>
 <td>Four-leg base</td>
 <td align="right">1</td>
 <td>Reuse</td>
-<td><a href="hardware/Models/13-Four-leg-base.stl">STL 13</a></td>
+<td><a href="CAD-Files/STL/13-Four-leg-base.stl">STL 13</a></td>
 <td>Supports the extrusion column on the work surface.</td>
 </tr>
 <tr>
 <td>Fixed yaw mount</td>
 <td align="right">1</td>
 <td>Reuse</td>
-<td><a href="hardware/Models/14-Fixed-yaw-mount.stl">STL 14</a></td>
+<td><a href="CAD-Files/STL/14-Fixed-yaw-mount.stl">STL 14</a></td>
 <td>Holds the yaw servo at the end of the forearm.</td>
 </tr>
 <tr>
 <td>Yaw yoke</td>
 <td align="right">1</td>
 <td>Reuse</td>
-<td><a href="hardware/Models/15-Yaw-yoke.stl">STL 15</a></td>
+<td><a href="CAD-Files/STL/15-Yaw-yoke.stl">STL 15</a></td>
 <td>Carries the pitch servo.</td>
 </tr>
 <tr>
 <td>Pitch yoke</td>
 <td align="right">1</td>
 <td>Reuse</td>
-<td><a href="hardware/Models/16-Pitch-yoke.stl">STL 16</a></td>
+<td><a href="CAD-Files/STL/16-Pitch-yoke.stl">STL 16</a></td>
 <td>Carries the roll servo.</td>
 </tr>
 <tr>
 <td>Gripper mount</td>
 <td align="right">1</td>
 <td>Reuse</td>
-<td><a href="hardware/Models/17-Gripper-mount.stl">STL 17</a></td>
+<td><a href="CAD-Files/STL/17-Gripper-mount.stl">STL 17</a></td>
 <td>Holds the grip servo, rod supports and wrist camera.</td>
 </tr>
 <tr>
 <td>20-tooth pinion</td>
 <td align="right">1</td>
 <td>Reuse</td>
-<td><a href="hardware/Models/18-20-tooth-pinion.stl">STL 18</a></td>
+<td><a href="CAD-Files/STL/18-20-tooth-pinion.stl">STL 18</a></td>
 <td>Drives both finger racks.</td>
 </tr>
 <tr>
 <td>Finger rack 1</td>
 <td align="right">1</td>
 <td>Reuse</td>
-<td><a href="hardware/Models/19-Finger-rack-1.stl">STL 19</a></td>
+<td><a href="CAD-Files/STL/19-Finger-rack-1.stl">STL 19</a></td>
 <td>First jaw and rack form one part.</td>
 </tr>
 <tr>
 <td>Finger rack 2</td>
 <td align="right">1</td>
 <td>Reuse</td>
-<td><a href="hardware/Models/20-Finger-rack-2.stl">STL 20</a></td>
+<td><a href="CAD-Files/STL/20-Finger-rack-2.stl">STL 20</a></td>
 <td>Opposite jaw and rack form one part.</td>
 </tr>
 </tbody></table></div>
@@ -669,8 +659,8 @@
 <li>Workshop access included an FDM printer, hex keys, screwdrivers, calipers, a multimeter, soldering equipment and hand tools. The setup screen, keyboard kit, second arm, tactile sensor experiment and task cube are outside this parts list.</li>
 </ul>
 <a class="top" href="#start">Back to top ↑</a></section><section id="build"><small>RIGHT ARM &nbsp;/&nbsp; V5-L &nbsp; • &nbsp; ASSEMBLY</small><h1>Build the V5-L right arm</h1>
-<p><a href="#parts">Parts and vendors</a> · <a href="hardware/Single-arm-BOM.xlsx">Spreadsheet</a> · <a href="hardware/Explore.html">Part viewer</a> · <a href="#safety">Wiring and safety</a></p>
-<p>This is a one-arm prototype. Start by checking fit with the printer and fasteners you have. The 20 numbered parts match across the viewer, bill of materials, <a href="hardware/Models/">STLs</a> and <a href="hardware/CAD/STEP/">STEP solids</a>. All dimensions are in millimeters. Extract the full folder before opening the workbook or HTML guides.</p>
+<p><a href="#parts">Parts and vendors</a> · <a href="General/Single-arm-BOM.xlsx">Spreadsheet</a> · <a href="CAD-Files/Explore.html">Part viewer</a> · <a href="#safety">Wiring and safety</a></p>
+<p>This is a one-arm prototype. Start by checking fit with the printer and fasteners you have. The 20 numbered parts match across the viewer, bill of materials, <a href="CAD-Files/STL/">STLs</a> and <a href="CAD-Files/STEP/">STEP solids</a>. All dimensions are in millimeters. Extract the full folder before opening the workbook or HTML guides.</p>
 <h2>Choose the print set</h2>
 <div class="scroll"><table>
 <thead>
@@ -685,23 +675,23 @@
 </tr>
 <tr>
 <td>Existing compatible base, wrist and gripper</td>
-<td><a href="hardware/Plates/Reprint-01-11.3mf">Two V5-L plates</a> plus one W2 if needed. Inspect reused parts 13–20 for damage and confirm fit.</td>
+<td><a href="CAD-Files/Plates/Reprint-01-11.3mf">Two V5-L plates</a> plus one W2 if needed. Inspect reused parts 13–20 for damage and confirm fit.</td>
 </tr>
 <tr>
 <td>Checking one interface</td>
-<td>Use the <a href="hardware/Fit/">fit projects</a> or the seven <a href="hardware/Fit/STL/">separate test meshes</a>.</td>
+<td>Use the <a href="CAD-Files/Fit/">fit projects</a> or the seven <a href="CAD-Files/Fit/STL/">separate test meshes</a>.</td>
 </tr>
 </tbody></table></div>
 <p>Plate 1 covers housing, shoulder mount, Pi cover and cable trays (01–05). Plate 2 covers the elbow and links (06–11). The slicer estimate of 381.52 g of PLA covers these revised parts only. Budget separately for retained parts, supports, W2 and tests. Check the J1 mount and upper arm for unsupported overhangs. Review the printer, build surface, material, nozzle, wall count, orientation and supports before slicing. Slice locally and inspect the preview. A saved printer preset does not establish structural strength.</p>
 <h2>Prove the fit first</h2>
-<p>Open <a href="hardware/Fit/Fit-guide.html">Fit-guide.html</a> and <a href="hardware/Four-arm-mounts.html">Four-arm-mounts.html</a> locally. The original V3 labels refer to the link design family. The sections show the nut pockets and screw paths, with some geometry cut away for visibility.</p>
+<p>Open <a href="CAD-Files/Fit/Fit-guide.html">Fit-guide.html</a> and <a href="General/Four-arm-mounts.html">Four-arm-mounts.html</a> locally. The original V3 labels refer to the link design family. The sections show the nut pockets and screw paths, with some geometry cut away for visibility.</p>
 <ol>
-<li>Slice <a href="hardware/Fit/01-J2-quick-fit.3mf">01 J2 quick fit</a> at 100% using the settings planned for the full links. Keep the pieces separate. Let them cool. Compare several DIN 934 M3 nuts with the slots before sanding. Try a nut on the screw first.</li>
+<li>Slice <a href="CAD-Files/Fit/01-J2-quick-fit.3mf">01 J2 quick fit</a> at 100% using the settings planned for the full links. Keep the pieces separate. Let them cool. Compare several DIN 934 M3 nuts with the slots before sanding. Try a nut on the screw first.</li>
 <li>Stand the nut on edge with the flats against the slot walls. Align the through-hole, seat the mating piece and start the screw by hand. Check driver clearance. A spinning nut, white stress marks or a screw that binds means the fit needs correction.</li>
-<li>Try <a href="hardware/Fit/02-J2-full-ring.3mf">02 complete J2 ring</a>. Dry-fit the empty collar over its square key. It should sit flat without rocking. Load all four nuts. Start the four screws loosely, then snug opposite pairs. The design allows 0.20 mm per side. Actual fit depends on the print.</li>
-<li>Try <a href="hardware/Fit/03-Wrist-fit.3mf">03 wrist</a>. W1 and W3 are test sections. W2 is the full removable nut carrier, also supplied as part 12. Count it once. Check the 7.7 mm center opening against the harness and connectors before closing the joint.</li>
+<li>Try <a href="CAD-Files/Fit/02-J2-full-ring.3mf">02 complete J2 ring</a>. Dry-fit the empty collar over its square key. It should sit flat without rocking. Load all four nuts. Start the four screws loosely, then snug opposite pairs. The design allows 0.20 mm per side. Actual fit depends on the print.</li>
+<li>Try <a href="CAD-Files/Fit/03-Wrist-fit.3mf">03 wrist</a>. W1 and W3 are test sections. W2 is the full removable nut carrier, also supplied as part 12. Count it once. Check the 7.7 mm center opening against the harness and connectors before closing the joint.</li>
 </ol>
-<p>The <a href="hardware/Plates/Tolerance.3mf">tolerance project</a> is a supplementary slicer file. Use the three numbered fit projects for the sequence above.</p>
+<p>The <a href="CAD-Files/Plates/Tolerance.3mf">tolerance project</a> is a supplementary slicer file. Use the three numbered fit projects for the sequence above.</p>
 <h2>Lay out the fasteners</h2>
 <div class="scroll"><table>
 <thead>
@@ -830,8 +820,8 @@
 <h2>Try the controls locally</h2>
 <p>From the repository root on a workstation or Pi, use a fresh environment. The simulator needs only Flask. It serves the same controls without importing the hardware drivers.</p>
 <pre><code class="language-sh">python3 -m venv .venv-jog
-.venv-jog/bin/python -m pip install -r pi/arm_jog/requirements-sim.txt
-.venv-jog/bin/python pi/arm_jog/app.py --sim
+.venv-jog/bin/python -m pip install -r Software-Firmware/pi/arm_jog/requirements-sim.txt
+.venv-jog/bin/python Software-Firmware/pi/arm_jog/app.py --sim
 </code></pre>
 <p>Open <a href="http://127.0.0.1:8000/">the local panel</a> and confirm <strong>SIM</strong>. In simulation, enable a joint, select it with 1–7, and use the arrow keys for a small step. Save and delete a practice pose. Check <a href="http://127.0.0.1:8000/api/state">the state JSON</a>. Stop with Ctrl+C. Simulation uses separate <code>config.sim.json</code> and <code>poses.sim.json</code> files and initially reads the example. It approximates position changes without modeling torque, stalls or gravity.</p>
 <p>Disconnect unused gamepads. Start requests enable-all, B requests RS02 disable and X releases servos even without the left bumper held. LB gates gamepad jogging and LB + Y requests Home. Space in the page only requests RS02 disable. <a href="#safety">Read the safety notes</a>.</p>
@@ -839,10 +829,10 @@
 <p>The original setup used a Pi 5, Python 3.13.5, I²C, a USB–CAN adapter presenting <code>can0</code> and a PCA9685. Run from the project root on the Pi. System packages give the optional camera tests access to libcamera.</p>
 <pre><code class="language-sh">sudo apt update
 sudo apt install git python3-venv iproute2 can-utils i2c-tools
-python3 -m venv --system-site-packages pi/arm_jog/.venv
-pi/arm_jog/.venv/bin/python -m pip install -r pi/arm_jog/requirements.txt
-pi/arm_jog/.venv/bin/python -m pip check
-pi/arm_jog/.venv/bin/python pi/arm_jog/app.py --sim
+python3 -m venv --system-site-packages Software-Firmware/pi/arm_jog/.venv
+Software-Firmware/pi/arm_jog/.venv/bin/python -m pip install -r Software-Firmware/pi/arm_jog/requirements.txt
+Software-Firmware/pi/arm_jog/.venv/bin/python -m pip check
+Software-Firmware/pi/arm_jog/.venv/bin/python Software-Firmware/pi/arm_jog/app.py --sim
 </code></pre>
 <p>Enable I²C using the Pi&#39;s interface settings and ensure the controller account can access the bus. Check <code>ls -l /dev/i2c-*</code> and <code>ip -details link show can0</code>. A missing interface calls for checking the adapter, USB connection and SocketCAN driver. Changing the app&#39;s JSON cannot create a Linux interface.</p>
 <h3>CAN after a reboot</h3>
@@ -854,8 +844,8 @@ ip -details -statistics link show can0
 </code></pre>
 <p>On bus-off, missing responders or unexpected errors, stop and inspect wiring, termination, power and IDs. The application checks for an available bus and expects all three motors to respond. Look at individual device errors even when the controller says connected.</p>
 <h3>Optional services</h3>
-<p>The <a href="pi/systemd/arm-can0.service">CAN unit</a> configures only the interface. The <a href="pi/systemd/arm-jog.service">panel unit</a> runs <strong>simulation only</strong>, with no automatic retry. Review <code>command -v ip</code>, the device name, the example account <code>arm</code> and the checkout at <code>/opt/upper-body-robot</code>. Change the templates to match your installation. The account must be able to run the virtual environment and write its local pose and configuration files. Keep it unprivileged.</p>
-<pre><code class="language-sh">sudo install -m 0644 pi/systemd/arm-can0.service pi/systemd/arm-jog.service /etc/systemd/system/
+<p>The <a href="Software-Firmware/pi/systemd/arm-can0.service">CAN unit</a> configures only the interface. The <a href="Software-Firmware/pi/systemd/arm-jog.service">panel unit</a> runs <strong>simulation only</strong>, with no automatic retry. Review <code>command -v ip</code>, the device name, the example account <code>arm</code> and the checkout at <code>/opt/upper-body-robot</code>. Change the templates to match your installation. The account must be able to run the virtual environment and write its local pose and configuration files. Keep it unprivileged.</p>
+<pre><code class="language-sh">sudo install -m 0644 Software-Firmware/pi/systemd/arm-can0.service Software-Firmware/pi/systemd/arm-jog.service /etc/systemd/system/
 sudo systemctl daemon-reload
 sudo systemctl enable arm-can0.service
 sudo systemctl start arm-jog.service
@@ -868,7 +858,7 @@ systemctl status arm-jog.service
 </code></pre>
 <p>Open the local panel URL above. Prefer wired Ethernet and reserve the Pi address in the router&#39;s DHCP settings. On a Pi managed by NetworkManager, inspect the active profile with <code>nmcli connection show --active</code>. If necessary use <code>sudo nmcli connection modify &quot;YOUR_WIFI_PROFILE&quot; 802-11-wireless.powersave 2</code>. Apply during maintenance because reconnecting interrupts the tunnel. See the <a href="https://www.networkmanager.dev/docs/api/latest/nm-settings-nmcli.html">NetworkManager settings reference</a>.</p>
 <h3>Local hardware profile</h3>
-<p>Copy <a href="pi/arm_jog/config.example.json">config.example.json</a> to <code>pi/arm_jog/config.json</code> only for a new installation. Preserve existing calibration. The example records the prototype mapping.</p>
+<p>Copy <a href="Software-Firmware/pi/arm_jog/config.example.json">config.example.json</a> to <code>Software-Firmware/pi/arm_jog/config.json</code> only for a new installation. Preserve existing calibration. The example records the prototype mapping.</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -913,36 +903,36 @@ systemctl status arm-jog.service
 <td><code>s4_gripper</code></td>
 </tr>
 </tbody></table></div>
-<p>The active driver uses ServoKit on I²C address 64 (0x40). Ignore the alternate GPIO fields for this wiring. Check each actual channel, travel range, pulse endpoints, Home position and grip limit. RS02 user angles equal <code>degrees((raw_rad - zero_offset_rad) × direction)</code>. Save your measured values and confirm the <a href="#safety">review checklist</a> before marking <code>calibration_reviewed</code> true. Keep a matching private copy on the workstation. Revisit registration after changing any zero. The <a href="pi/arm_jog/poses.example.json">pose file</a> is an example only.</p>
+<p>The active driver uses ServoKit on I²C address 64 (0x40). Ignore the alternate GPIO fields for this wiring. Check each actual channel, travel range, pulse endpoints, Home position and grip limit. RS02 user angles equal <code>degrees((raw_rad - zero_offset_rad) × direction)</code>. Save your measured values and confirm the <a href="#safety">review checklist</a> before marking <code>calibration_reviewed</code> true. Keep a matching private copy on the workstation. Revisit registration after changing any zero. The <a href="Software-Firmware/pi/arm_jog/poses.example.json">pose file</a> is an example only.</p>
 <p>The Pi command line defaults to simulation. Both <code>--scan</code> and <code>--hardware</code> require a reviewed local file and contact the bus. Hardware startup attempts drive disable and initializes servo channels. Support the arm first. Do not mix this server with another program controlling the same devices. See the <a href="#api">API</a> for commands with side effects.</p>
 <h3>Optional wrist camera</h3>
-<p>With the Camera Module 3 installed according to its ribbon and connector instructions, install <code>python3-picamera2</code> and <code>python3-opencv</code> with apt. Run <code>python3 ../../pi/camera/camera_test.py</code> from a fresh folder like <code>trials/camera</code> under the project root. It writes <code>test_frame.jpg</code>. The companion <code>camera_loop.py</code> saves every 30th capture until interrupted. These utilities are separate from the Mac recorder. Avoid recording other people or private surroundings.</p>
+<p>With the Camera Module 3 installed according to its ribbon and connector instructions, install <code>python3-picamera2</code> and <code>python3-opencv</code> with apt. Run <code>python3 ../../Software-Firmware/pi/camera/camera_test.py</code> from a fresh folder like <code>trials/camera</code> under the project root. It writes <code>test_frame.jpg</code>. The companion <code>camera_loop.py</code> saves every 30th capture until interrupted. These utilities are separate from the Mac recorder. Avoid recording other people or private surroundings.</p>
 <a class="top" href="#start">Back to top ↑</a></section><section id="software"><small>RIGHT ARM &nbsp;/&nbsp; V5-L &nbsp; • &nbsp; SOFTWARE</small><h1>From one demonstration to a checked path</h1>
 <p><a href="#pi">Controller</a> · <a href="#api">HTTP API</a> · <a href="#validation">Expected results</a> · <a href="#safety">Safety</a></p>
 <p>Each trial stands on its own. The software records manual jogging, keeps marked events, simplifies the path and resamples it in joint space. The replay client reads one file. There is no training step or cross-trial averaging. The cameras capture context for later review. They do not correct the motion.</p>
 <h2>1. Check the supplied examples offline</h2>
 <p>Run commands from the project root in a POSIX shell. The simulation environment was captured on macOS with Python 3.12.14. The two NumPy pins for simulation and recording differ. Use separate environments.</p>
 <pre><code class="language-sh">python3.12 -m venv .venv-sim
-.venv-sim/bin/python -m pip install -r mac/simulation/requirements.txt
+.venv-sim/bin/python -m pip install -r Software-Firmware/mac/simulation/requirements.txt
 SIM=.venv-sim/bin/python
-REPLAY=mac/simulation/twin/replay_trial.py
-DEMO=sample_data/trials/red_screwdriver
+REPLAY=Software-Firmware/mac/simulation/twin/replay_trial.py
+DEMO=Software-Firmware/sample_data/trials/red_screwdriver
 &quot;$SIM&quot; &quot;$REPLAY&quot; &quot;$DEMO/20261224-020006&quot; --dry-run
 &quot;$SIM&quot; &quot;$REPLAY&quot; &quot;$DEMO/20261224-021304&quot; --dry-run
 </code></pre>
 <p>Each file lists the device order, times in seconds, three RS02 angles and four named servo angles in degrees. Replay checks the order, increasing timestamps, finite values, profile bounds and the model&#39;s joint range. It evaluates both shelf gaps on every frame at three J2 offsets. The default minimum is 15 mm for this experiment. This threshold has no general safety meaning. A useful negative test is to request <code>--min-clearance-mm 30</code> on the first sample. It should reject the 28.27 mm result.</p>
 <h2>2. Test an approach in simulation</h2>
 <p>Start the <a href="#pi">local simulator</a> in another terminal. Confirm the page shows SIM. In the original shell run the read-only checks below. The first prints one state observation. The second checks 21 positions along the approach from the controller pose to frame zero. Offline mode without <code>--check-start</code> skips this approach.</p>
-<pre><code class="language-sh">&quot;$SIM&quot; mac/simulation/twin/arm_jog_link.py --once
+<pre><code class="language-sh">&quot;$SIM&quot; Software-Firmware/mac/simulation/twin/arm_jog_link.py --once
 &quot;$SIM&quot; &quot;$REPLAY&quot; &quot;$DEMO/20261224-020006&quot; --check-start
 </code></pre>
-<p>The <a href=".env.example">workstation environment template</a> uses loopback. For custom settings copy it to <code>.env</code>, review the values, then run <code>. ./.env</code> at the repository root. Only source files you trust. The scripts read environment variables at startup. <code>--url</code> overrides <code>ARM_URL</code>. <code>ARM_CONFIG</code> selects the workstation profile. <code>ARM_REGISTRATION</code> selects the scene registration. Neither variable changes the Pi&#39;s files.</p>
+<p>The <a href="Software-Firmware/.env.example">workstation environment template</a> uses loopback. For custom settings, run <code>cp -n Software-Firmware/.env.example .env</code> from the repository root, review the values, then run <code>. ./.env</code> at the repository root. Only source files you trust. The scripts read environment variables at startup. <code>--url</code> overrides <code>ARM_URL</code>. <code>ARM_CONFIG</code> selects the workstation profile. <code>ARM_REGISTRATION</code> selects the scene registration. Neither variable changes the Pi&#39;s files.</p>
 <h2>3. Record a practice demonstration</h2>
 <p>The original vision environment used Python 3.9.6. Python with a working desktop OpenCV window is required even when both cameras are disabled. Start with the simulated panel. Run these commands in a new shell at the repository root.</p>
 <pre><code class="language-sh">python3.9 -m venv .venv-vision
-.venv-vision/bin/python -m pip install -r mac/vision/requirements.txt
+.venv-vision/bin/python -m pip install -r Software-Firmware/mac/vision/requirements.txt
 VISION=.venv-vision/bin/python
-&quot;$VISION&quot; mac/vision/record_trial.py --object practice --target tray --no-kinect --logitech-index -1
+&quot;$VISION&quot; Software-Firmware/mac/vision/record_trial.py --object practice --target tray --no-kinect --logitech-index -1
 </code></pre>
 <p>Click the <strong>recorder</strong> window before pressing a marker key. Switch to the jog panel to move simulated joints, then switch back to label the next sample.</p>
 <div class="scroll"><table>
@@ -979,17 +969,17 @@ VISION=.venv-vision/bin/python
 <h2>4. Smooth one take</h2>
 <p>Set <code>TAKE</code> to the actual folder just recorded. The smoother writes or replaces <code>trajectory_smooth.json</code> in that folder. It needs at least three connected samples. Confirm the take is complete, continuous, correctly labeled and suitable for review. The smoother does not decide if a grasp worked.</p>
 <pre><code class="language-sh">TAKE=trials/practice/REPLACE_WITH_TIMESTAMP
-.venv-vision/bin/python mac/vision/smooth_trial.py &quot;$TAKE&quot;
-.venv-sim/bin/python mac/simulation/twin/replay_trial.py &quot;$TAKE&quot; --dry-run
+.venv-vision/bin/python Software-Firmware/mac/vision/smooth_trial.py &quot;$TAKE&quot;
+.venv-sim/bin/python Software-Firmware/mac/simulation/twin/replay_trial.py &quot;$TAKE&quot; --dry-run
 </code></pre>
 <p>The algorithm locks endpoints, marked anchors and detected gripper transitions. Ramer–Douglas–Peucker simplification runs between anchors with scaled wrist coordinates. It retimes segments and fits clamped, shape-preserving cubic Hermite curves between stops. The reference defaults target 20 Hz output, 25°/s on the main joints, 60°/s on the gripper and 0.4 s grasp and release dwells. Inspect measured output speeds, acceleration, anchor placement and all bounds. These parameters shape the curve and do not enforce physical limits. Speed scaling changes the requested rates.</p>
 <h2>5. Understand the hardware boundary</h2>
-<p>For a different build, remeasure both shelves, the arm base, joint signs, reference angles, wrist and tool geometry. Replace incompatible scene assets and revalidate geometry IDs, groups, version and hash in the <a href="mac/simulation/twin/registration.json">registration file</a>. The bundled scene predates V5-L. Its offsets map angles into the model. Keep them separate from motor zero offsets. Use <code>registration.local.json</code> for your independently reviewed installation. Keep matching local profiles on both machines.</p>
+<p>For a different build, remeasure both shelves, the arm base, joint signs, reference angles, wrist and tool geometry. Replace incompatible scene assets and revalidate geometry IDs, groups, version and hash in the <a href="Software-Firmware/mac/simulation/twin/registration.json">registration file</a>. The bundled scene predates V5-L. Its offsets map angles into the model. Keep them separate from motor zero offsets. Use <code>registration.local.json</code> for your independently reviewed installation. Keep matching local profiles on both machines.</p>
 <p>Only <code>--execute</code> enables target streaming. It checks the profile, RS02 enable state and approach. On live hardware it also requires a local reviewed profile, a reviewed registration, matching CAN IDs, unreleased servos and a non-example trial. It reads the state again after a countdown. It never enables a joint. Review <a href="#safety">stop behavior and residual hazards</a> before considering any powered operation.</p>
 <p>The default 3 s smoothstep ramp leads into interpolated targets at a requested 12 Hz with a 0.05° deadband. Commands are separate HTTP operations. There is no atomic seven-device transaction or continuous tracking check. GET transport failures allow up to three attempts with 0.15 / 0.30 s backoff. A motion POST is attempted once because it can take effect even if the response is lost. The socket timeout defaults to 2.5 s. The 0.4 s lag check can stop subsequent sends only after a blocked call returns. On any interruption the last command can persist.</p>
 <p><strong>Local replay option.</strong> A Pi with compatible Python, NumPy and MuJoCo wheels can run the same offline test in a separate simulation environment and use <code>127.0.0.1:8000</code> locally. This removes the workstation link from the command path. Pi-side performance and live operation of this packaged version have not been validated.</p>
 <a class="top" href="#start">Back to top ↑</a></section><section id="api"><small>RIGHT ARM &nbsp;/&nbsp; V5-L &nbsp; • &nbsp; API</small><h1>Jog panel HTTP contract</h1>
-<p><a href="#pi">Pi setup</a> · <a href="#safety">Safety</a> · <a href="pi/arm_jog/app.py">Handlers</a> · <a href="pi/arm_jog/hardware.py">Controller</a></p>
+<p><a href="#pi">Pi setup</a> · <a href="#safety">Safety</a> · <a href="Software-Firmware/pi/arm_jog/app.py">Handlers</a> · <a href="Software-Firmware/pi/arm_jog/hardware.py">Controller</a></p>
 <p>The default origin is <code>http://127.0.0.1:8000</code>. Keep the service on loopback. The server checks Host and browser Origin. These checks do not authenticate users. Every POST and DELETE uses <code>Content-Type: application/json</code>. Send <code>{}</code> when no fields are needed. URL-encode IDs and names as individual path components. Use names without slashes.</p>
 <div class="scroll"><table>
 <thead>
@@ -1099,7 +1089,7 @@ VISION=.venv-vision/bin/python
 <td>Separate offline study of stop detection, shelf conflicts and fault cases. Its coordinates are specific to that simulation.</td>
 </tr>
 </tbody></table></div>
-<p>The Fusion archive contains editable direct bodies without feature history, assembly joints or external vendor links. The STEP assembly contains the 20 printed bodies in place. Reference drive and rail shapes in the viewer are schematic. Each individual STEP was checked as one valid solid and the assembly as 20 valid solids. Each STL was checked as a closed mesh against the revision dimensions. See the <a href="hardware/CAD/inspection.json">inspection table</a>. These checks cannot establish printed fit, strength or load capacity.</p>
+<p>The Fusion archive contains editable direct bodies without feature history, assembly joints or external vendor links. The STEP assembly contains the 20 printed bodies in place. Reference drive and rail shapes in the viewer are schematic. Each individual STEP was checked as one valid solid and the assembly as 20 valid solids. Each STL was checked as a closed mesh against the revision dimensions. See the <a href="CAD-Files/Assembly/inspection.json">inspection table</a>. These checks cannot establish printed fit, strength or load capacity.</p>
 <h2>Shelf experiment</h2>
 <div class="scroll"><table>
 <thead>
@@ -1114,7 +1104,7 @@ VISION=.venv-vision/bin/python
 </tr>
 </thead>
 <tbody><tr>
-<td><a href="sample_data/trials/red_screwdriver/20261224-020006/trajectory_smooth.json">Primary</a></td>
+<td><a href="Software-Firmware/sample_data/trials/red_screwdriver/20261224-020006/trajectory_smooth.json">Primary</a></td>
 <td align="right">46.99 s</td>
 <td align="right">42 / 944</td>
 <td align="right">0.45°</td>
@@ -1123,7 +1113,7 @@ VISION=.venv-vision/bin/python
 <td align="right">28.27 / 54.74 mm</td>
 </tr>
 <tr>
-<td><a href="sample_data/trials/red_screwdriver/20261224-021304/trajectory_smooth.json">Backup</a></td>
+<td><a href="Software-Firmware/sample_data/trials/red_screwdriver/20261224-021304/trajectory_smooth.json">Backup</a></td>
 <td align="right">99.56 s</td>
 <td align="right">95 / 2,013</td>
 <td align="right">0.30°</td>
@@ -1133,26 +1123,26 @@ VISION=.venv-vision/bin/python
 </tr>
 </tbody></table></div>
 <p>Deviation measures the greatest distance from a raw RS02 sample to the retained joint-space polyline. Reversals count sign changes above a deadband. Neither measures tool-tip accuracy. Reprocessing the two original logs reproduced the archived waypoints, frames and statistics exactly. The primary gripper command spans 9–135°. The historical bench result reported for 0.75× playback was one successful pickup and place in three tries. Two attempts lost the round handle. These outcomes predate the packaged controller changes.</p>
-<p>The <a href="mac/simulation/twin/registration.json">registration</a> gives the nominal and two alternative J2 offsets of 0°, −4.17345° and −6.06364°. The replay screen compares selected arm meshes against shelf groups 0 and 1, with geometry indices 41 and 74. It varies only J1–J3. Distances were compared against the original scene for 2,957 frames × 3 registrations × 2 shelves. All 17,742 sampled distances agreed within 0.000004 mm. That is numerical agreement between two representations of the same model. Physical alignment errors can be far larger.</p>
+<p>The <a href="Software-Firmware/mac/simulation/twin/registration.json">registration</a> gives the nominal and two alternative J2 offsets of 0°, −4.17345° and −6.06364°. The replay screen compares selected arm meshes against shelf groups 0 and 1, with geometry indices 41 and 74. It varies only J1–J3. Distances were compared against the original scene for 2,957 frames × 3 registrations × 2 shelves. All 17,742 sampled distances agreed within 0.000004 mm. That is numerical agreement between two representations of the same model. Physical alignment errors can be far larger.</p>
 <p>The visual and simulation assets use project geometry and simplified reference envelopes. Detailed supplier models, linked assemblies, raw images, logs, receipts, private purchasing links, original machine configuration and unrelated trials are excluded. The package does not check continuous swept volume, all self-collisions, wrist motion, cable motion, tool length, object contact, dynamic tracking or grip force.</p>
 <h2>Repeat the checks</h2>
-<p>Use the <a href="#software">simulation environment</a> and run these commands from the extracted project root. The homing tools write local results under <code>mac/simulation/v3/results</code>.</p>
+<p>Use the <a href="#software">simulation environment</a> and run these commands from the extracted project root. The homing tools write local results under <code>Software-Firmware/mac/simulation/v3/results</code>.</p>
 <pre><code class="language-sh">SIM=.venv-sim/bin/python
-&quot;$SIM&quot; -m pip install -r pi/arm_jog/requirements-sim.txt
-&quot;$SIM&quot; -m unittest discover -s tests -v
-&quot;$SIM&quot; -m unittest discover -s mac/simulation -v
-&quot;$SIM&quot; mac/simulation/v3/run.py --test
-&quot;$SIM&quot; mac/simulation/v3/run.py
-&quot;$SIM&quot; mac/simulation/v3/audit.py
-shasum -a 256 -c SHA256SUMS
+&quot;$SIM&quot; -m pip install -r Software-Firmware/pi/arm_jog/requirements-sim.txt
+&quot;$SIM&quot; -m unittest discover -s Software-Firmware/tests -v
+&quot;$SIM&quot; -m unittest discover -s Software-Firmware/mac/simulation -v
+&quot;$SIM&quot; Software-Firmware/mac/simulation/v3/run.py --test
+&quot;$SIM&quot; Software-Firmware/mac/simulation/v3/run.py
+&quot;$SIM&quot; Software-Firmware/mac/simulation/v3/audit.py
+shasum -a 256 -c General/SHA256SUMS
 </code></pre>
 <p>Expect 10 package tests and six illustrative-arm tests. The homing study deliberately blocks a frozen signal, missing stop, bad reference and straight shelf-crossing route. No Pi or camera is required. The physical controller, powered stop system and camera captures have not been requalified with this distribution.</p>
 <h2>Dependency and asset origins</h2>
 <ul>
-<li><a href="pi/arm_jog/requirements.txt">Pi requirements</a> pin the <a href="https://github.com/ROBSTRIDE-DYNAMICS/Robstride-Dynamics-Python-SDK/tree/2abbcd6e4b05e4e9d701ff2a9137af56a70c6d11">RobStride Dynamics SDK</a> to the revision matching the installed Python modules. The Pi also uses Flask, python-can, ServoKit, NumPy and tqdm. Install those dependencies through their own distributions.</li>
-<li><a href="mac/simulation/requirements.txt">Simulation</a> uses MuJoCo and NumPy. The shelf MJCF file carries its own geometry. The older V2 and V3 models load their adjacent mesh directories. Keep the directory tree intact.</li>
-<li><a href="mac/vision/requirements.txt">Recording</a> uses OpenCV and NumPy. Kinect v1 support loads <a href="https://github.com/OpenKinect/libfreenect">libfreenect</a> through ctypes. The optional Pi camera uses system packages.</li>
-<li><a href="env_locks/">Environment snapshots</a> preserve the three original environments for diagnosis. The Pi snapshot includes system packages. The SDK&#39;s machine-local reference was replaced with the matching public commit. Use the smaller per-component requirements for installation.</li>
+<li><a href="Software-Firmware/pi/arm_jog/requirements.txt">Pi requirements</a> pin the <a href="https://github.com/ROBSTRIDE-DYNAMICS/Robstride-Dynamics-Python-SDK/tree/2abbcd6e4b05e4e9d701ff2a9137af56a70c6d11">RobStride Dynamics SDK</a> to the revision matching the installed Python modules. The Pi also uses Flask, python-can, ServoKit, NumPy and tqdm. Install those dependencies through their own distributions.</li>
+<li><a href="Software-Firmware/mac/simulation/requirements.txt">Simulation</a> uses MuJoCo and NumPy. The shelf MJCF file carries its own geometry. The older V2 and V3 models load their adjacent mesh directories. Keep the directory tree intact.</li>
+<li><a href="Software-Firmware/mac/vision/requirements.txt">Recording</a> uses OpenCV and NumPy. Kinect v1 support loads <a href="https://github.com/OpenKinect/libfreenect">libfreenect</a> through ctypes. The optional Pi camera uses system packages.</li>
+<li><a href="Software-Firmware/env_locks/">Environment snapshots</a> preserve the three original environments for diagnosis. The Pi snapshot includes system packages. The SDK&#39;s machine-local reference was replaced with the matching public commit. Use the smaller per-component requirements for installation.</li>
 <li>Third-party libraries and products retain their own licenses and trademarks. Product links are sourcing references. Check the <a href="LICENSE">project terms</a> before sharing.</li>
 </ul>
 <a class="top" href="#start">Back to top ↑</a></section></article></main>

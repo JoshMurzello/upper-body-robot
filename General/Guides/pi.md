@@ -8,8 +8,8 @@ From the repository root on a workstation or Pi, use a fresh environment. The si
 
 ```sh
 python3 -m venv .venv-jog
-.venv-jog/bin/python -m pip install -r pi/arm_jog/requirements-sim.txt
-.venv-jog/bin/python pi/arm_jog/app.py --sim
+.venv-jog/bin/python -m pip install -r Software-Firmware/pi/arm_jog/requirements-sim.txt
+.venv-jog/bin/python Software-Firmware/pi/arm_jog/app.py --sim
 ```
 
 Open [the local panel](http://127.0.0.1:8000/) and confirm **SIM**. In simulation, enable a joint, select it with 1–7, and use the arrow keys for a small step. Save and delete a practice pose. Check [the state JSON](http://127.0.0.1:8000/api/state). Stop with Ctrl+C. Simulation uses separate `config.sim.json` and `poses.sim.json` files and initially reads the example. It approximates position changes without modeling torque, stalls or gravity.
@@ -23,10 +23,10 @@ The original setup used a Pi 5, Python 3.13.5, I²C, a USB–CAN adapter present
 ```sh
 sudo apt update
 sudo apt install git python3-venv iproute2 can-utils i2c-tools
-python3 -m venv --system-site-packages pi/arm_jog/.venv
-pi/arm_jog/.venv/bin/python -m pip install -r pi/arm_jog/requirements.txt
-pi/arm_jog/.venv/bin/python -m pip check
-pi/arm_jog/.venv/bin/python pi/arm_jog/app.py --sim
+python3 -m venv --system-site-packages Software-Firmware/pi/arm_jog/.venv
+Software-Firmware/pi/arm_jog/.venv/bin/python -m pip install -r Software-Firmware/pi/arm_jog/requirements.txt
+Software-Firmware/pi/arm_jog/.venv/bin/python -m pip check
+Software-Firmware/pi/arm_jog/.venv/bin/python Software-Firmware/pi/arm_jog/app.py --sim
 ```
 
 Enable I²C using the Pi's interface settings and ensure the controller account can access the bus. Check `ls -l /dev/i2c-*` and `ip -details link show can0`. A missing interface calls for checking the adapter, USB connection and SocketCAN driver. Changing the app's JSON cannot create a Linux interface.
@@ -46,10 +46,10 @@ On bus-off, missing responders or unexpected errors, stop and inspect wiring, te
 
 ### Optional services
 
-The [CAN unit](../pi/systemd/arm-can0.service) configures only the interface. The [panel unit](../pi/systemd/arm-jog.service) runs **simulation only**, with no automatic retry. Review `command -v ip`, the device name, the example account `arm` and the checkout at `/opt/upper-body-robot`. Change the templates to match your installation. The account must be able to run the virtual environment and write its local pose and configuration files. Keep it unprivileged.
+The [CAN unit](../../Software-Firmware/pi/systemd/arm-can0.service) configures only the interface. The [panel unit](../../Software-Firmware/pi/systemd/arm-jog.service) runs **simulation only**, with no automatic retry. Review `command -v ip`, the device name, the example account `arm` and the checkout at `/opt/upper-body-robot`. Change the templates to match your installation. The account must be able to run the virtual environment and write its local pose and configuration files. Keep it unprivileged.
 
 ```sh
-sudo install -m 0644 pi/systemd/arm-can0.service pi/systemd/arm-jog.service /etc/systemd/system/
+sudo install -m 0644 Software-Firmware/pi/systemd/arm-can0.service Software-Firmware/pi/systemd/arm-jog.service /etc/systemd/system/
 sudo systemctl daemon-reload
 sudo systemctl enable arm-can0.service
 sudo systemctl start arm-jog.service
@@ -70,7 +70,7 @@ Open the local panel URL above. Prefer wired Ethernet and reserve the Pi address
 
 ### Local hardware profile
 
-Copy [config.example.json](../pi/arm_jog/config.example.json) to `pi/arm_jog/config.json` only for a new installation. Preserve existing calibration. The example records the prototype mapping.
+Copy [config.example.json](../../Software-Firmware/pi/arm_jog/config.example.json) to `Software-Firmware/pi/arm_jog/config.json` only for a new installation. Preserve existing calibration. The example records the prototype mapping.
 
 | Joint | Bus | Logical ID |
 |---|---|---|
@@ -82,10 +82,10 @@ Copy [config.example.json](../pi/arm_jog/config.example.json) to `pi/arm_jog/con
 | Wrist roll | PCA 2 | `s3_wrist_roll` |
 | Gripper | PCA 3 | `s4_gripper` |
 
-The active driver uses ServoKit on I²C address 64 (0x40). Ignore the alternate GPIO fields for this wiring. Check each actual channel, travel range, pulse endpoints, Home position and grip limit. RS02 user angles equal `degrees((raw_rad - zero_offset_rad) × direction)`. Save your measured values and confirm the [review checklist](safety.md) before marking `calibration_reviewed` true. Keep a matching private copy on the workstation. Revisit registration after changing any zero. The [pose file](../pi/arm_jog/poses.example.json) is an example only.
+The active driver uses ServoKit on I²C address 64 (0x40). Ignore the alternate GPIO fields for this wiring. Check each actual channel, travel range, pulse endpoints, Home position and grip limit. RS02 user angles equal `degrees((raw_rad - zero_offset_rad) × direction)`. Save your measured values and confirm the [review checklist](safety.md) before marking `calibration_reviewed` true. Keep a matching private copy on the workstation. Revisit registration after changing any zero. The [pose file](../../Software-Firmware/pi/arm_jog/poses.example.json) is an example only.
 
 The Pi command line defaults to simulation. Both `--scan` and `--hardware` require a reviewed local file and contact the bus. Hardware startup attempts drive disable and initializes servo channels. Support the arm first. Do not mix this server with another program controlling the same devices. See the [API](api.md) for commands with side effects.
 
 ### Optional wrist camera
 
-With the Camera Module 3 installed according to its ribbon and connector instructions, install `python3-picamera2` and `python3-opencv` with apt. Run `python3 ../../pi/camera/camera_test.py` from a fresh folder like `trials/camera` under the project root. It writes `test_frame.jpg`. The companion `camera_loop.py` saves every 30th capture until interrupted. These utilities are separate from the Mac recorder. Avoid recording other people or private surroundings.
+With the Camera Module 3 installed according to its ribbon and connector instructions, install `python3-picamera2` and `python3-opencv` with apt. Run `python3 ../../Software-Firmware/pi/camera/camera_test.py` from a fresh folder like `trials/camera` under the project root. It writes `test_frame.jpg`. The companion `camera_loop.py` saves every 30th capture until interrupted. These utilities are separate from the Mac recorder. Avoid recording other people or private surroundings.

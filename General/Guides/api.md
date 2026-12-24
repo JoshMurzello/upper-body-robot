@@ -1,6 +1,6 @@
 # Jog panel HTTP contract
 
-[Pi setup](pi.md) · [Safety](safety.md) · [Handlers](../pi/arm_jog/app.py) · [Controller](../pi/arm_jog/hardware.py)
+[Pi setup](pi.md) · [Safety](safety.md) · [Handlers](../../Software-Firmware/pi/arm_jog/app.py) · [Controller](../../Software-Firmware/pi/arm_jog/hardware.py)
 
 The default origin is `http://127.0.0.1:8000`. Keep the service on loopback. The server checks Host and browser Origin. These checks do not authenticate users. Every POST and DELETE uses `Content-Type: application/json`. Send `{}` when no fields are needed. URL-encode IDs and names as individual path components. Use names without slashes.
 

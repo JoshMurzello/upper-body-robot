@@ -5,8 +5,8 @@ After=network.target
 [Service]
 Type=simple
 User=arm
-WorkingDirectory=/opt/upper-body-robot/pi/arm_jog
-ExecStart=/opt/upper-body-robot/pi/arm_jog/.venv/bin/python -u app.py --sim --host 127.0.0.1 --port 8000
+WorkingDirectory=/opt/upper-body-robot/Software-Firmware/pi/arm_jog
+ExecStart=/opt/upper-body-robot/Software-Firmware/pi/arm_jog/.venv/bin/python -u app.py --sim --host 127.0.0.1 --port 8000
 Restart=no
 NoNewPrivileges=yes
 PrivateTmp=yes

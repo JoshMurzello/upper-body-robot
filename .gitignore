@@ -19,7 +19,8 @@ poses.json
 poses.sim.json
 *.local.json
 /trials/
-mac/vision/trials/
+/Software-Firmware/trials/
+/Software-Firmware/mac/vision/trials/
 **/results/
 **/recordings/
 **/states.jsonl

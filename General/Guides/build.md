@@ -1,29 +1,29 @@
 # Build the V5-L right arm
 
-[Parts and vendors](../hardware/Single-arm-BOM.md) · [Spreadsheet](../hardware/Single-arm-BOM.xlsx) · [Part viewer](../hardware/Explore.html) · [Wiring and safety](safety.md)
+[Parts and vendors](../Single-arm-BOM.md) · [Spreadsheet](../Single-arm-BOM.xlsx) · [Part viewer](../../CAD-Files/Explore.html) · [Wiring and safety](safety.md)
 
-This is a one-arm prototype. Start by checking fit with the printer and fasteners you have. The 20 numbered parts match across the viewer, bill of materials, [STLs](../hardware/Models/) and [STEP solids](../hardware/CAD/STEP/). All dimensions are in millimeters. Extract the full folder before opening the workbook or HTML guides.
+This is a one-arm prototype. Start by checking fit with the printer and fasteners you have. The 20 numbered parts match across the viewer, bill of materials, [STLs](../../CAD-Files/STL/) and [STEP solids](../../CAD-Files/STEP/). All dimensions are in millimeters. Extract the full folder before opening the workbook or HTML guides.
 
 ## Choose the print set
 
 | Your starting point | What to print |
 |---|---|
 | Bare workbench | One each of 01–20. Part 12 is W2. |
-| Existing compatible base, wrist and gripper | [Two V5-L plates](../hardware/Plates/Reprint-01-11.3mf) plus one W2 if needed. Inspect reused parts 13–20 for damage and confirm fit. |
-| Checking one interface | Use the [fit projects](../hardware/Fit/) or the seven [separate test meshes](../hardware/Fit/STL/). |
+| Existing compatible base, wrist and gripper | [Two V5-L plates](../../CAD-Files/Plates/Reprint-01-11.3mf) plus one W2 if needed. Inspect reused parts 13–20 for damage and confirm fit. |
+| Checking one interface | Use the [fit projects](../../CAD-Files/Fit/) or the seven [separate test meshes](../../CAD-Files/Fit/STL/). |
 
 Plate 1 covers housing, shoulder mount, Pi cover and cable trays (01–05). Plate 2 covers the elbow and links (06–11). The slicer estimate of 381.52 g of PLA covers these revised parts only. Budget separately for retained parts, supports, W2 and tests. Check the J1 mount and upper arm for unsupported overhangs. Review the printer, build surface, material, nozzle, wall count, orientation and supports before slicing. Slice locally and inspect the preview. A saved printer preset does not establish structural strength.
 
 ## Prove the fit first
 
-Open [Fit-guide.html](../hardware/Fit/Fit-guide.html) and [Four-arm-mounts.html](../hardware/Four-arm-mounts.html) locally. The original V3 labels refer to the link design family. The sections show the nut pockets and screw paths, with some geometry cut away for visibility.
+Open [Fit-guide.html](../../CAD-Files/Fit/Fit-guide.html) and [Four-arm-mounts.html](../Four-arm-mounts.html) locally. The original V3 labels refer to the link design family. The sections show the nut pockets and screw paths, with some geometry cut away for visibility.
 
-1. Slice [01 J2 quick fit](../hardware/Fit/01-J2-quick-fit.3mf) at 100% using the settings planned for the full links. Keep the pieces separate. Let them cool. Compare several DIN 934 M3 nuts with the slots before sanding. Try a nut on the screw first.
+1. Slice [01 J2 quick fit](../../CAD-Files/Fit/01-J2-quick-fit.3mf) at 100% using the settings planned for the full links. Keep the pieces separate. Let them cool. Compare several DIN 934 M3 nuts with the slots before sanding. Try a nut on the screw first.
 2. Stand the nut on edge with the flats against the slot walls. Align the through-hole, seat the mating piece and start the screw by hand. Check driver clearance. A spinning nut, white stress marks or a screw that binds means the fit needs correction.
-3. Try [02 complete J2 ring](../hardware/Fit/02-J2-full-ring.3mf). Dry-fit the empty collar over its square key. It should sit flat without rocking. Load all four nuts. Start the four screws loosely, then snug opposite pairs. The design allows 0.20 mm per side. Actual fit depends on the print.
-4. Try [03 wrist](../hardware/Fit/03-Wrist-fit.3mf). W1 and W3 are test sections. W2 is the full removable nut carrier, also supplied as part 12. Count it once. Check the 7.7 mm center opening against the harness and connectors before closing the joint.
+3. Try [02 complete J2 ring](../../CAD-Files/Fit/02-J2-full-ring.3mf). Dry-fit the empty collar over its square key. It should sit flat without rocking. Load all four nuts. Start the four screws loosely, then snug opposite pairs. The design allows 0.20 mm per side. Actual fit depends on the print.
+4. Try [03 wrist](../../CAD-Files/Fit/03-Wrist-fit.3mf). W1 and W3 are test sections. W2 is the full removable nut carrier, also supplied as part 12. Count it once. Check the 7.7 mm center opening against the harness and connectors before closing the joint.
 
-The [tolerance project](../hardware/Plates/Tolerance.3mf) is a supplementary slicer file. Use the three numbered fit projects for the sequence above.
+The [tolerance project](../../CAD-Files/Plates/Tolerance.3mf) is a supplementary slicer file. Use the three numbered fit projects for the sequence above.
 
 ## Lay out the fasteners
 

@@ -7,13 +7,13 @@ The following licenses cover Josh Murzello's original contributions.
 Software — MIT
 The Python software, tests, controller interface, scripts, service units,
 software configuration and viewer code are licensed under the MIT License.
-See LICENSES/MIT.txt for the full license and notice to retain.
+See General/Licenses/MIT.txt for the full license and notice to retain.
 
 Designs, documentation and data — CC BY 4.0
 The CAD, STEP, STL and 3MF files, design geometry, simulation models and
 meshes, sample trajectories, bills of materials, written guides, illustrations
 and reference data are licensed under Creative Commons Attribution 4.0
-International. See LICENSES/CC-BY-4.0.txt or
+International. See General/Licenses/CC-BY-4.0.txt or
 https://creativecommons.org/licenses/by/4.0/
 
 In mixed files such as the HTML guides, the code is MIT licensed and the

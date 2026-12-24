@@ -150,7 +150,7 @@ def main():
     args = parser.parse_args()
 
     if (args.scan or args.hardware) and load_json(CONFIG_PATH, {}).get("calibration_reviewed") is not True:
-        parser.error("Live access requires a reviewed config.json. See docs/safety.md.")
+        parser.error("Live access requires a reviewed config.json. See General/Guides/safety.md.")
     if args.scan:
         from robstride_dynamics import RobstrideBus
         cfg = load_json(CONFIG_PATH, {})

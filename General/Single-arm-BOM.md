@@ -4,7 +4,7 @@ The assembled arm used three RobStride 02 actuators and four Miuzei servos. The 
 
 **Link labels** distinguish product pages, matching packs, examples and searches. The workbook includes two historical three-motor batch costs in USD. Only one set is needed and neither price covers a complete arm. Pack quantities include spares. Count a kit only once.
 
-[Build guide](../docs/build.md) / [Offline parts viewer](Explore.html) / [Excel workbook](Single-arm-BOM.xlsx) / [Four link connections and assembly sequence](Four-arm-mounts.html)
+[Build guide](Guides/build.md) / [Offline parts viewer](../CAD-Files/Explore.html) / [Excel workbook](Single-arm-BOM.xlsx) / [Four link connections and assembly sequence](Four-arm-mounts.html)
 
 ## Actuators and electronics
 
@@ -80,30 +80,30 @@ The assembled arm used three RobStride 02 actuators and four Miuzei servos. The 
 
 ## Printed parts
 
-The right arm uses 11 pieces in the revised two-plate project, one removable W2 insert and eight retained parts. The [individual STL files](Models/) use millimeters. Each file contains one mesh. Review orientation and supports in your slicer. Plate 1 and plate 2 together use an estimated 381.52 g of PLA, excluding W2, the retained pieces, supports and previous iterations. The slicer flagged cantilevers on the J1 mount and upper arm.
+The right arm uses 11 pieces in the revised two-plate project, one removable W2 insert and eight retained parts. The [individual STL files](../CAD-Files/STL/) use millimeters. Each file contains one mesh. Review orientation and supports in your slicer. Plate 1 and plate 2 together use an estimated 381.52 g of PLA, excluding W2, the retained pieces, supports and previous iterations. The slicer flagged cantilevers on the J1 mount and upper arm.
 
 | Part | Qty | Source | Model | Use |
 |---|---:|---|---|---|
-| Central housing | 1 | Reprint plate 1 | [STL 1](Models/01-Central-housing.stl) | Pi backing and Kinect mount are part of the housing. |
-| Right J1 mount | 1 | Reprint plate 1 | [STL 2](Models/02-Right-J1-mount.stl) | Shoulder socket on the stand. |
-| Pi 5 snap cover | 1 | Reprint plate 1 | [STL 3](Models/03-Pi-5-snap-cover.stl) | Holds the controller at the stand. |
-| Upper J1 cable tray | 1 | Reprint plate 1 | [STL 4](Models/04-Upper-J1-cable-tray.stl) | Upper cable tie point. |
-| Lower J1 cable tray | 1 | Reprint plate 1 | [STL 5](Models/05-Lower-J1-cable-tray.stl) | Lower cable tie point. |
-| J2 mount | 1 | Reprint plate 2 | [STL 6](Models/06-J2-mount.stl) | Connects the J1 output to the J2 case. |
-| J2 connection | 1 | Reprint plate 2 | [STL 7](Models/07-J2-connection.stl) | Attaches the J2 output to the upper arm. |
-| Upper arm | 1 | Reprint plate 2 | [STL 8](Models/08-Upper-arm.stl) | Five rows of hexagonal openings. |
-| J3 mount | 1 | Reprint plate 2 | [STL 9](Models/09-J3-mount.stl) | Elbow socket at the end of the upper arm. |
-| J3 connection | 1 | Reprint plate 2 | [STL 10](Models/10-J3-connection.stl) | Connects the elbow output to the forearm. |
-| Forearm | 1 | Reprint plate 2 | [STL 11](Models/11-Forearm.stl) | Four rows of hexagonal openings. |
-| W2 wrist nut carrier | 1 | Wrist fit test | [STL 12](Models/12-W2-wrist-nut-carrier.stl) | Use the full-size W2 insert once. W1 and W3 are test pieces. |
-| Four-leg base | 1 | Reuse | [STL 13](Models/13-Four-leg-base.stl) | Supports the extrusion column on the work surface. |
-| Fixed yaw mount | 1 | Reuse | [STL 14](Models/14-Fixed-yaw-mount.stl) | Holds the yaw servo at the end of the forearm. |
-| Yaw yoke | 1 | Reuse | [STL 15](Models/15-Yaw-yoke.stl) | Carries the pitch servo. |
-| Pitch yoke | 1 | Reuse | [STL 16](Models/16-Pitch-yoke.stl) | Carries the roll servo. |
-| Gripper mount | 1 | Reuse | [STL 17](Models/17-Gripper-mount.stl) | Holds the grip servo, rod supports and wrist camera. |
-| 20-tooth pinion | 1 | Reuse | [STL 18](Models/18-20-tooth-pinion.stl) | Drives both finger racks. |
-| Finger rack 1 | 1 | Reuse | [STL 19](Models/19-Finger-rack-1.stl) | First jaw and rack form one part. |
-| Finger rack 2 | 1 | Reuse | [STL 20](Models/20-Finger-rack-2.stl) | Opposite jaw and rack form one part. |
+| Central housing | 1 | Reprint plate 1 | [STL 1](../CAD-Files/STL/01-Central-housing.stl) | Pi backing and Kinect mount are part of the housing. |
+| Right J1 mount | 1 | Reprint plate 1 | [STL 2](../CAD-Files/STL/02-Right-J1-mount.stl) | Shoulder socket on the stand. |
+| Pi 5 snap cover | 1 | Reprint plate 1 | [STL 3](../CAD-Files/STL/03-Pi-5-snap-cover.stl) | Holds the controller at the stand. |
+| Upper J1 cable tray | 1 | Reprint plate 1 | [STL 4](../CAD-Files/STL/04-Upper-J1-cable-tray.stl) | Upper cable tie point. |
+| Lower J1 cable tray | 1 | Reprint plate 1 | [STL 5](../CAD-Files/STL/05-Lower-J1-cable-tray.stl) | Lower cable tie point. |
+| J2 mount | 1 | Reprint plate 2 | [STL 6](../CAD-Files/STL/06-J2-mount.stl) | Connects the J1 output to the J2 case. |
+| J2 connection | 1 | Reprint plate 2 | [STL 7](../CAD-Files/STL/07-J2-connection.stl) | Attaches the J2 output to the upper arm. |
+| Upper arm | 1 | Reprint plate 2 | [STL 8](../CAD-Files/STL/08-Upper-arm.stl) | Five rows of hexagonal openings. |
+| J3 mount | 1 | Reprint plate 2 | [STL 9](../CAD-Files/STL/09-J3-mount.stl) | Elbow socket at the end of the upper arm. |
+| J3 connection | 1 | Reprint plate 2 | [STL 10](../CAD-Files/STL/10-J3-connection.stl) | Connects the elbow output to the forearm. |
+| Forearm | 1 | Reprint plate 2 | [STL 11](../CAD-Files/STL/11-Forearm.stl) | Four rows of hexagonal openings. |
+| W2 wrist nut carrier | 1 | Wrist fit test | [STL 12](../CAD-Files/STL/12-W2-wrist-nut-carrier.stl) | Use the full-size W2 insert once. W1 and W3 are test pieces. |
+| Four-leg base | 1 | Reuse | [STL 13](../CAD-Files/STL/13-Four-leg-base.stl) | Supports the extrusion column on the work surface. |
+| Fixed yaw mount | 1 | Reuse | [STL 14](../CAD-Files/STL/14-Fixed-yaw-mount.stl) | Holds the yaw servo at the end of the forearm. |
+| Yaw yoke | 1 | Reuse | [STL 15](../CAD-Files/STL/15-Yaw-yoke.stl) | Carries the pitch servo. |
+| Pitch yoke | 1 | Reuse | [STL 16](../CAD-Files/STL/16-Pitch-yoke.stl) | Carries the roll servo. |
+| Gripper mount | 1 | Reuse | [STL 17](../CAD-Files/STL/17-Gripper-mount.stl) | Holds the grip servo, rod supports and wrist camera. |
+| 20-tooth pinion | 1 | Reuse | [STL 18](../CAD-Files/STL/18-20-tooth-pinion.stl) | Drives both finger racks. |
+| Finger rack 1 | 1 | Reuse | [STL 19](../CAD-Files/STL/19-Finger-rack-1.stl) | First jaw and rack form one part. |
+| Finger rack 2 | 1 | Reuse | [STL 20](../CAD-Files/STL/20-Finger-rack-2.stl) | Opposite jaw and rack form one part. |
 
 ## Assembly details
 

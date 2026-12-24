@@ -10,10 +10,10 @@ Run commands from the project root in a POSIX shell. The simulation environment 
 
 ```sh
 python3.12 -m venv .venv-sim
-.venv-sim/bin/python -m pip install -r mac/simulation/requirements.txt
+.venv-sim/bin/python -m pip install -r Software-Firmware/mac/simulation/requirements.txt
 SIM=.venv-sim/bin/python
-REPLAY=mac/simulation/twin/replay_trial.py
-DEMO=sample_data/trials/red_screwdriver
+REPLAY=Software-Firmware/mac/simulation/twin/replay_trial.py
+DEMO=Software-Firmware/sample_data/trials/red_screwdriver
 "$SIM" "$REPLAY" "$DEMO/20261224-020006" --dry-run
 "$SIM" "$REPLAY" "$DEMO/20261224-021304" --dry-run
 ```
@@ -25,11 +25,11 @@ Each file lists the device order, times in seconds, three RS02 angles and four n
 Start the [local simulator](pi.md) in another terminal. Confirm the page shows SIM. In the original shell run the read-only checks below. The first prints one state observation. The second checks 21 positions along the approach from the controller pose to frame zero. Offline mode without `--check-start` skips this approach.
 
 ```sh
-"$SIM" mac/simulation/twin/arm_jog_link.py --once
+"$SIM" Software-Firmware/mac/simulation/twin/arm_jog_link.py --once
 "$SIM" "$REPLAY" "$DEMO/20261224-020006" --check-start
 ```
 
-The [workstation environment template](../.env.example) uses loopback. For custom settings copy it to `.env`, review the values, then run `. ./.env` at the repository root. Only source files you trust. The scripts read environment variables at startup. `--url` overrides `ARM_URL`. `ARM_CONFIG` selects the workstation profile. `ARM_REGISTRATION` selects the scene registration. Neither variable changes the Pi's files.
+The [workstation environment template](../../Software-Firmware/.env.example) uses loopback. For custom settings, run `cp -n Software-Firmware/.env.example .env` from the repository root, review the values, then run `. ./.env` at the repository root. Only source files you trust. The scripts read environment variables at startup. `--url` overrides `ARM_URL`. `ARM_CONFIG` selects the workstation profile. `ARM_REGISTRATION` selects the scene registration. Neither variable changes the Pi's files.
 
 ## 3. Record a practice demonstration
 
@@ -37,9 +37,9 @@ The original vision environment used Python 3.9.6. Python with a working desktop
 
 ```sh
 python3.9 -m venv .venv-vision
-.venv-vision/bin/python -m pip install -r mac/vision/requirements.txt
+.venv-vision/bin/python -m pip install -r Software-Firmware/mac/vision/requirements.txt
 VISION=.venv-vision/bin/python
-"$VISION" mac/vision/record_trial.py --object practice --target tray --no-kinect --logitech-index -1
+"$VISION" Software-Firmware/mac/vision/record_trial.py --object practice --target tray --no-kinect --logitech-index -1
 ```
 
 Click the **recorder** window before pressing a marker key. Switch to the jog panel to move simulated joints, then switch back to label the next sample.
@@ -64,15 +64,15 @@ Set `TAKE` to the actual folder just recorded. The smoother writes or replaces `
 
 ```sh
 TAKE=trials/practice/REPLACE_WITH_TIMESTAMP
-.venv-vision/bin/python mac/vision/smooth_trial.py "$TAKE"
-.venv-sim/bin/python mac/simulation/twin/replay_trial.py "$TAKE" --dry-run
+.venv-vision/bin/python Software-Firmware/mac/vision/smooth_trial.py "$TAKE"
+.venv-sim/bin/python Software-Firmware/mac/simulation/twin/replay_trial.py "$TAKE" --dry-run
 ```
 
 The algorithm locks endpoints, marked anchors and detected gripper transitions. Ramer–Douglas–Peucker simplification runs between anchors with scaled wrist coordinates. It retimes segments and fits clamped, shape-preserving cubic Hermite curves between stops. The reference defaults target 20 Hz output, 25°/s on the main joints, 60°/s on the gripper and 0.4 s grasp and release dwells. Inspect measured output speeds, acceleration, anchor placement and all bounds. These parameters shape the curve and do not enforce physical limits. Speed scaling changes the requested rates.
 
 ## 5. Understand the hardware boundary
 
-For a different build, remeasure both shelves, the arm base, joint signs, reference angles, wrist and tool geometry. Replace incompatible scene assets and revalidate geometry IDs, groups, version and hash in the [registration file](../mac/simulation/twin/registration.json). The bundled scene predates V5-L. Its offsets map angles into the model. Keep them separate from motor zero offsets. Use `registration.local.json` for your independently reviewed installation. Keep matching local profiles on both machines.
+For a different build, remeasure both shelves, the arm base, joint signs, reference angles, wrist and tool geometry. Replace incompatible scene assets and revalidate geometry IDs, groups, version and hash in the [registration file](../../Software-Firmware/mac/simulation/twin/registration.json). The bundled scene predates V5-L. Its offsets map angles into the model. Keep them separate from motor zero offsets. Use `registration.local.json` for your independently reviewed installation. Keep matching local profiles on both machines.
 
 Only `--execute` enables target streaming. It checks the profile, RS02 enable state and approach. On live hardware it also requires a local reviewed profile, a reviewed registration, matching CAN IDs, unreleased servos and a non-example trial. It reads the state again after a countdown. It never enables a joint. Review [stop behavior and residual hazards](safety.md) before considering any powered operation.
 
