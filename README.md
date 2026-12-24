@@ -1,10 +1,12 @@
 # Upper Body Robot
 
-A stationary right arm that learns a pickup from one manually guided demonstration. Three RobStride 02 actuators position the arm. Three servos orient the wrist and a fourth closes two rack-driven jaws. A Raspberry Pi 5 handles the joints. A Mac records the demonstration and checks the path against two modeled shelves.
+A stationary right arm that replays a pickup from one recorded demonstration. Three RobStride 02 actuators position the arm. Three servos orient the wrist and a fourth closes two rack-driven jaws. A Raspberry Pi 5 handles the joints. A Mac records the demonstration and checks the path against two modeled shelves.
+
+[Download the full ZIP](https://github.com/JoshMurzello/upper-body-robot/releases/download/v0.1.0/upper_body_robot_handoff.zip) · [CAD only](https://github.com/JoshMurzello/upper-body-robot/releases/download/v0.1.0/V5-L-CAD.zip) · [20 STLs](https://github.com/JoshMurzello/upper-body-robot/releases/download/v0.1.0/V5-L-STLs.zip) · [Online manual](https://www.joshmurzello.com/robot/v0.1.0/)
 
 [Build the arm](docs/build.md) · [Buy parts](hardware/Single-arm-BOM.md) · [Try a recording](docs/software.md) · [Set up the Pi](docs/pi.md) · [Review safety](docs/safety.md)
 
-[![V5-L right arm with the two jaws in orange, on its extrusion stand](docs/arm.png)](hardware/Explore.html)
+[![V5-L right arm with the two jaws in orange, on its extrusion stand](docs/arm.png)](https://www.joshmurzello.com/humanoid-robot.html)
 
 **Reading offline?** Open [START-HERE.html](START-HERE.html) for the illustrated guide, bill of materials and setup instructions.
 
@@ -38,4 +40,14 @@ At 0.75× playback the arm picked up and placed the screwdriver once in three at
 
 **Prototype status.** The hardware files describe V5-L. The shelf experiment uses an earlier arm model. The code defaults to simulation and offline checks. Space in the jog page requests RS02 disable only. Use independent physical protection and read [Safety](docs/safety.md) before hardware work.
 
-For version history, asset origins, file checks and test commands see [Validation](docs/validation.md). See [LICENSE](LICENSE) for reuse terms.
+For version history, asset origins, file checks and test commands see [Validation](docs/validation.md).
+
+## Licenses and credit
+
+The [MIT License](LICENSES/MIT.txt) covers the software. [CC BY 4.0](LICENSES/CC-BY-4.0.txt) covers the CAD, print files, models, documentation, bill of materials and sample data. See the [licensing details](LICENSE) for mixed files and third-party materials.
+
+Suggested credit for the design and guides
+
+> [Upper Body Robot, V5-L right arm](https://github.com/JoshMurzello/upper-body-robot) by Josh Murzello (2026), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+If you adapt the design, credit the original and describe your changes.

@@ -1,5 +1,29 @@
-Copyright 2026 Josh Murzello. All rights reserved.
-Private review draft. Licensing for the original hardware, software,
-documentation and sample data awaits the author's decision.
-No public license is granted by this placeholder.
-Third-party components remain subject to their own terms.
+Upper Body Robot
+Copyright (c) 2026 Josh Murzello
+https://github.com/JoshMurzello/upper-body-robot
+
+The following licenses cover Josh Murzello's original contributions.
+
+Software — MIT
+The Python software, tests, controller interface, scripts, service units,
+software configuration and viewer code are licensed under the MIT License.
+See LICENSES/MIT.txt for the full license and notice to retain.
+
+Designs, documentation and data — CC BY 4.0
+The CAD, STEP, STL and 3MF files, design geometry, simulation models and
+meshes, sample trajectories, bills of materials, written guides, illustrations
+and reference data are licensed under Creative Commons Attribution 4.0
+International. See LICENSES/CC-BY-4.0.txt or
+https://creativecommons.org/licenses/by/4.0/
+
+In mixed files such as the HTML guides, the code is MIT licensed and the
+written content, geometry, illustrations and data are CC BY 4.0.
+
+Suggested attribution
+Upper Body Robot, V5-L right arm, by Josh Murzello (2026)
+https://github.com/JoshMurzello/upper-body-robot
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+When adapting the work, identify your changes and retain prior credits.
+
+Third-party components and external resources remain subject to their own
+terms. No rights to third-party marks or endorsement are granted.

@@ -7,7 +7,8 @@
 @media print{nav,.top,iframe{display:none}section{break-before:page}main{display:block}body{font-size:10pt;background:white}pre{white-space:pre-wrap}.scroll{overflow:visible}table,#parts table{min-width:0;font-size:8pt}tr{break-inside:avoid}}
 </style>
 <main><nav aria-label="Sections"><b>Build manual</b><a href="#start">Start</a><a href="#parts">Parts list</a><a href="#build">Assembly</a><a href="#safety">Wiring & safety</a><a href="#pi">Pi setup</a><a href="#software">Software</a><a href="#api">API</a><a href="#validation">Validation</a><a href="hardware/Explore.html">Full viewer ↗</a><a href="hardware/Single-arm-BOM.xlsx">Excel BOM ↓</a></nav><article><section id="start"><small>RIGHT ARM &nbsp;/&nbsp; V5-L &nbsp; • &nbsp; START</small><h1>Upper Body Robot</h1>
-<p>A stationary right arm that learns a pickup from one manually guided demonstration. Three RobStride 02 actuators position the arm. Three servos orient the wrist and a fourth closes two rack-driven jaws. A Raspberry Pi 5 handles the joints. A Mac records the demonstration and checks the path against two modeled shelves.</p>
+<p>A stationary right arm that replays a pickup from one recorded demonstration. Three RobStride 02 actuators position the arm. Three servos orient the wrist and a fourth closes two rack-driven jaws. A Raspberry Pi 5 handles the joints. A Mac records the demonstration and checks the path against two modeled shelves.</p>
+<p><a href="https://github.com/JoshMurzello/upper-body-robot/releases/download/v0.1.0/upper_body_robot_handoff.zip">Download the full ZIP</a> · <a href="https://github.com/JoshMurzello/upper-body-robot/releases/download/v0.1.0/V5-L-CAD.zip">CAD only</a> · <a href="https://github.com/JoshMurzello/upper-body-robot/releases/download/v0.1.0/V5-L-STLs.zip">20 STLs</a> · <a href="https://www.joshmurzello.com/robot/v0.1.0/">Online manual</a></p>
 <p><a href="#build">Build the arm</a> · <a href="#parts">Buy parts</a> · <a href="#software">Try a recording</a> · <a href="#pi">Set up the Pi</a> · <a href="#safety">Review safety</a></p>
 <iframe src="hardware/Explore.html" title="3D part explorer"></iframe>
 
@@ -53,7 +54,14 @@
 <h2>What worked on the bench</h2>
 <p>At 0.75× playback the arm picked up and placed the screwdriver once in three attempts. The round handle slipped twice. The next mechanical test is a pair of V-groove jaw pads with a high-friction surface. The next vision steps are a Pi Camera 3 snapshot or MJPEG worker and OpenCV checks that confirm grasp before lift and release before retreat. Those checks are still planned. Playback today is open-loop at the task level.</p>
 <p><strong>Prototype status.</strong> The hardware files describe V5-L. The shelf experiment uses an earlier arm model. The code defaults to simulation and offline checks. Space in the jog page requests RS02 disable only. Use independent physical protection and read <a href="#safety">Safety</a> before hardware work.</p>
-<p>For version history, asset origins, file checks and test commands see <a href="#validation">Validation</a>. See <a href="LICENSE">LICENSE</a> for reuse terms.</p>
+<p>For version history, asset origins, file checks and test commands see <a href="#validation">Validation</a>.</p>
+<h2>Licenses and credit</h2>
+<p>The <a href="LICENSES/MIT.txt">MIT License</a> covers the software. <a href="LICENSES/CC-BY-4.0.txt">CC BY 4.0</a> covers the CAD, print files, models, documentation, bill of materials and sample data. See the <a href="LICENSE">licensing details</a> for mixed files and third-party materials.</p>
+<p>Suggested credit for the design and guides</p>
+<blockquote>
+<p><a href="https://github.com/JoshMurzello/upper-body-robot">Upper Body Robot, V5-L right arm</a> by Josh Murzello (2026), licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+</blockquote>
+<p>If you adapt the design, credit the original and describe your changes.</p>
 <a class="top" href="#start">Back to top ↑</a></section><section id="parts"><small>RIGHT ARM &nbsp;/&nbsp; V5-L &nbsp; • &nbsp; PARTS LIST</small><h1>Single right arm bill of materials</h1>
 <p>The assembled arm used three RobStride 02 actuators and four Miuzei servos. The December 20 V5-L revision keeps the wrist, gripper and base. It changes the mounts, links, controller cover and cable routing. Hardware marked <strong>V5-L design</strong> comes from the CAD assembly. The final installed count has not been checked.</p>
 <p><strong>Link labels</strong> distinguish product pages, matching packs, examples and searches. The workbook includes two historical three-motor batch costs in USD. Only one set is needed and neither price covers a complete arm. Pack quantities include spares. Count a kit only once.</p>
