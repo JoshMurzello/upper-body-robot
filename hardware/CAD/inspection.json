@@ -1,0 +1,262 @@
+[
+  {
+    "part": "01-Central-housing",
+    "step_valid": true,
+    "solid_count": 1,
+    "volume_mm3": 217796.284,
+    "mesh_closed": true,
+    "stl_dimensions_mm": [
+      95.514,
+      151.377,
+      108.324
+    ],
+    "revision_matches": true
+  },
+  {
+    "part": "02-Right-J1-mount",
+    "step_valid": true,
+    "solid_count": 1,
+    "volume_mm3": 135623.648,
+    "mesh_closed": true,
+    "stl_dimensions_mm": [
+      125.351,
+      95.0,
+      67.288
+    ],
+    "revision_matches": true
+  },
+  {
+    "part": "03-Pi-5-snap-cover",
+    "step_valid": true,
+    "solid_count": 1,
+    "volume_mm3": 13767.715,
+    "mesh_closed": true,
+    "stl_dimensions_mm": [
+      66.9,
+      94.0,
+      24.45
+    ],
+    "revision_matches": true
+  },
+  {
+    "part": "04-Upper-J1-cable-tray",
+    "step_valid": true,
+    "solid_count": 1,
+    "volume_mm3": 3104.143,
+    "mesh_closed": true,
+    "stl_dimensions_mm": [
+      24.344,
+      29.017,
+      27.0
+    ],
+    "revision_matches": true
+  },
+  {
+    "part": "05-Lower-J1-cable-tray",
+    "step_valid": true,
+    "solid_count": 1,
+    "volume_mm3": 3104.143,
+    "mesh_closed": true,
+    "stl_dimensions_mm": [
+      24.344,
+      29.017,
+      27.0
+    ],
+    "revision_matches": true
+  },
+  {
+    "part": "06-J2-mount",
+    "step_valid": true,
+    "solid_count": 1,
+    "volume_mm3": 37809.619,
+    "mesh_closed": true,
+    "stl_dimensions_mm": [
+      100.005,
+      61.499,
+      35.5
+    ],
+    "revision_matches": true
+  },
+  {
+    "part": "07-J2-connection",
+    "step_valid": true,
+    "solid_count": 1,
+    "volume_mm3": 23723.259,
+    "mesh_closed": true,
+    "stl_dimensions_mm": [
+      50.0,
+      50.0,
+      76.788
+    ],
+    "revision_matches": true
+  },
+  {
+    "part": "08-Upper-arm",
+    "step_valid": true,
+    "solid_count": 1,
+    "volume_mm3": 55596.394,
+    "mesh_closed": true,
+    "stl_dimensions_mm": [
+      50.0,
+      50.0,
+      159.1
+    ],
+    "revision_matches": true
+  },
+  {
+    "part": "09-J3-mount",
+    "step_valid": true,
+    "solid_count": 1,
+    "volume_mm3": 47128.351,
+    "mesh_closed": true,
+    "stl_dimensions_mm": [
+      84.999,
+      95.361,
+      45.974
+    ],
+    "revision_matches": true
+  },
+  {
+    "part": "10-J3-connection",
+    "step_valid": true,
+    "solid_count": 1,
+    "volume_mm3": 21255.338,
+    "mesh_closed": true,
+    "stl_dimensions_mm": [
+      42.15,
+      69.886,
+      49.578
+    ],
+    "revision_matches": true
+  },
+  {
+    "part": "11-Forearm",
+    "step_valid": true,
+    "solid_count": 1,
+    "volume_mm3": 35885.628,
+    "mesh_closed": true,
+    "stl_dimensions_mm": [
+      45.0,
+      45.0,
+      125.7
+    ],
+    "revision_matches": true
+  },
+  {
+    "part": "12-W2-wrist-nut-carrier",
+    "step_valid": true,
+    "solid_count": 1,
+    "volume_mm3": 4350.181,
+    "mesh_closed": true,
+    "stl_dimensions_mm": [
+      27.5,
+      27.5,
+      11.8
+    ],
+    "revision_matches": true
+  },
+  {
+    "part": "13-Four-leg-base",
+    "step_valid": true,
+    "solid_count": 1,
+    "volume_mm3": 146646.874,
+    "mesh_closed": true,
+    "stl_dimensions_mm": [
+      146.647,
+      146.647,
+      95.0
+    ],
+    "revision_matches": true
+  },
+  {
+    "part": "14-Fixed-yaw-mount",
+    "step_valid": true,
+    "solid_count": 1,
+    "volume_mm3": 16520.139,
+    "mesh_closed": true,
+    "stl_dimensions_mm": [
+      56.757,
+      42.321,
+      35.0
+    ],
+    "revision_matches": true
+  },
+  {
+    "part": "15-Yaw-yoke",
+    "step_valid": true,
+    "solid_count": 1,
+    "volume_mm3": 39849.245,
+    "mesh_closed": true,
+    "stl_dimensions_mm": [
+      46.0,
+      63.6,
+      81.847
+    ],
+    "revision_matches": true
+  },
+  {
+    "part": "16-Pitch-yoke",
+    "step_valid": true,
+    "solid_count": 1,
+    "volume_mm3": 36426.638,
+    "mesh_closed": true,
+    "stl_dimensions_mm": [
+      63.518,
+      60.834,
+      90.996
+    ],
+    "revision_matches": true
+  },
+  {
+    "part": "17-Gripper-mount",
+    "step_valid": true,
+    "solid_count": 1,
+    "volume_mm3": 72475.369,
+    "mesh_closed": true,
+    "stl_dimensions_mm": [
+      146.0,
+      134.388,
+      86.132
+    ],
+    "revision_matches": true
+  },
+  {
+    "part": "18-20-tooth-pinion",
+    "step_valid": true,
+    "solid_count": 1,
+    "volume_mm3": 3395.28,
+    "mesh_closed": true,
+    "stl_dimensions_mm": [
+      21.987,
+      21.987,
+      11.932
+    ],
+    "revision_matches": true
+  },
+  {
+    "part": "19-Finger-rack-1",
+    "step_valid": true,
+    "solid_count": 1,
+    "volume_mm3": 53217.992,
+    "mesh_closed": true,
+    "stl_dimensions_mm": [
+      78.5,
+      50.0,
+      101.822
+    ],
+    "revision_matches": true
+  },
+  {
+    "part": "20-Finger-rack-2",
+    "step_valid": true,
+    "solid_count": 1,
+    "volume_mm3": 53252.2,
+    "mesh_closed": true,
+    "stl_dimensions_mm": [
+      78.5,
+      50.0,
+      102.0
+    ],
+    "revision_matches": true
+  }
+]

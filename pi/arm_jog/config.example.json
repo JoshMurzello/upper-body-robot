@@ -1,0 +1,100 @@
+{
+  "can_channel": "can0",
+  "can_bitrate": 1000000,
+  "servo_driver": "pca9685",
+  "pca9685_address": 64,
+  "poll_hz": 5.0,
+  "rs02_joints": [
+    {
+      "id": "j1_shoulder_pitch",
+      "label": "J1 · Shoulder Pitch",
+      "can_id": 127,
+      "model": "rs-02",
+      "direction": 1,
+      "zero_offset_rad": 2.114615,
+      "min_deg": -107.0,
+      "max_deg": 101.0,
+      "home_deg": 0.0,
+      "vel_max_rad_s": 1.0,
+      "acc_rad_s2": 2.0
+    },
+    {
+      "id": "j2_shoulder_roll",
+      "label": "J2 · Shoulder Roll",
+      "can_id": 2,
+      "model": "rs-02",
+      "direction": 1,
+      "zero_offset_rad": 0.134941,
+      "min_deg": -38.0,
+      "max_deg": 84.0,
+      "home_deg": 0.0,
+      "vel_max_rad_s": 1.0,
+      "acc_rad_s2": 2.0
+    },
+    {
+      "id": "j3_elbow",
+      "label": "J3 · Elbow",
+      "can_id": 3,
+      "model": "rs-02",
+      "direction": 1,
+      "zero_offset_rad": 2.403154,
+      "min_deg": -117.0,
+      "max_deg": 116.0,
+      "home_deg": 0.0,
+      "vel_max_rad_s": 1.2,
+      "acc_rad_s2": 2.5
+    }
+  ],
+  "servos": [
+    {
+      "id": "s1_wrist_yaw",
+      "label": "S1 · Wrist Yaw",
+      "channel": 0,
+      "gpio_pin": 17,
+      "actuation_range": 270,
+      "min_pulse_us": 500,
+      "max_pulse_us": 2500,
+      "min_deg": 0.0,
+      "max_deg": 270.0,
+      "home_deg": 135.0
+    },
+    {
+      "id": "s2_wrist_pitch",
+      "label": "S2 · Wrist Pitch",
+      "channel": 1,
+      "gpio_pin": 27,
+      "actuation_range": 270,
+      "min_pulse_us": 500,
+      "max_pulse_us": 2500,
+      "min_deg": 45.0,
+      "max_deg": 225.0,
+      "home_deg": 135.0
+    },
+    {
+      "id": "s3_wrist_roll",
+      "label": "S3 · Wrist Roll",
+      "channel": 2,
+      "gpio_pin": 22,
+      "actuation_range": 270,
+      "min_pulse_us": 500,
+      "max_pulse_us": 2500,
+      "min_deg": 0.0,
+      "max_deg": 270.0,
+      "home_deg": 135.0
+    },
+    {
+      "id": "s4_gripper",
+      "label": "S4 · Gripper (2-Finger)",
+      "channel": 3,
+      "gpio_pin": 23,
+      "actuation_range": 270,
+      "min_pulse_us": 500,
+      "max_pulse_us": 2500,
+      "min_deg": 9.0,
+      "max_deg": 167.5,
+      "home_deg": 135.0
+    }
+  ],
+  "gripper_id": "s4_gripper",
+  "calibration_reviewed": false
+}

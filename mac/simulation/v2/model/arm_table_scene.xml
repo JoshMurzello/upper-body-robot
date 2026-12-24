@@ -1,0 +1,164 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="V2_APPROXIMATE_SHELF_CUBE_SCENE_OFFLINE">
+  <compiler angle="radian" fusestatic="false" inertiafromgeom="false" meshdir="meshes" />
+  <option gravity="0 0 -9.81" timestep=".002" integrator="implicitfast" />
+  <default>
+    <geom contype="0" conaffinity="0" density="0" group="2" />
+  </default>
+  <visual>
+    <headlight ambient=".5 .5 .5" diffuse=".7 .7 .7" specular=".1 .1 .1" />
+    <global offwidth="1280" offheight="960" />
+    <rgba haze=".87 .89 .86 1" />
+  </visual>
+  <asset>
+    <mesh name="base_link_0" file="fixed-base-without-ikea.stl" />
+    <mesh name="base_link_1" file="base_link_3.stl" />
+    <mesh name="j1_link_0" file="j1_link_1.stl" />
+    <mesh name="j1_link_1" file="j1_link_4.stl" />
+    <mesh name="j2_link_0" file="j2_link_2.stl" />
+    <mesh name="j2_link_1" file="j2_link_6.stl" />
+    <mesh name="j3_link_0" file="j3_link_5.stl" />
+    <mesh name="j3_link_1" file="j3_link_7.stl" />
+    <mesh name="yaw_link_0" file="yaw_link_15.stl" />
+    <mesh name="pitch_link_0" file="pitch_link_14.stl" />
+    <mesh name="roll_link_0" file="roll_link_8.stl" />
+    <mesh name="roll_link_1" file="roll_link_9.stl" />
+    <mesh name="grip_link_0" file="grip_link_10.stl" />
+    <mesh name="grip_link_1" file="grip_link_11.stl" />
+    <mesh name="finger1_link_0" file="finger1_link_12.stl" />
+    <mesh name="finger2_link_0" file="finger2_link_13.stl" />
+    <mesh name="kinect_base" file="kinect_base.stl" />
+    <mesh name="kinect_head" file="kinect_head.stl" />
+  </asset>
+  <worldbody>
+    <body name="robot_mount" pos="0 0 0" quat="0.707106781187 0 0 0.707106781187">
+      <body name="base_link" pos="0 0 0" euler="0 0 0">
+        <geom name="base_link_0" type="mesh" mesh="base_link_0" rgba=".12 .13 .13 1" />
+        <geom name="base_link_1" type="mesh" mesh="base_link_1" rgba=".12 .13 .13 1" />
+        <body name="j1_link" pos="-0.0815897045 0.0086932933529 0.39248179281" euler="0 0 0" gravcomp="1">
+          <inertial pos="-0.066791045519 0.00673713232732 0.000775372700978" mass="0.4044879962371184" fullinertia="0.000204345131231 0.00031441719664 0.000227078571205 5.88396003379e-06 2.39501772929e-07 4.18953661497e-06" />
+          <joint name="j1" type="hinge" axis="1 0 0" limited="true" range="-0.8 0.8" />
+          <geom name="j1_link_0" type="mesh" mesh="j1_link_0" rgba=".80 .82 .78 1" />
+          <geom name="j1_link_1" type="mesh" mesh="j1_link_1" rgba=".12 .13 .13 1" />
+          <body name="j2_link" pos="-0.0684102955 -0.011250072815 -9.2323929328e-05" euler="0 0 0" gravcomp="1">
+            <inertial pos="0.00342360731266 0.00565931862498 -0.225096528601" mass="0.4630886413964958" fullinertia="0.00161495873709 0.00151979259777 0.000234644005391 1.42592662933e-07 3.88132969752e-05 1.28205847186e-05" />
+            <joint name="j2" type="hinge" axis="0 1 0" limited="true" range="-1.2 1.2" />
+            <geom name="j2_link_0" type="mesh" mesh="j2_link_0" rgba=".80 .82 .78 1" />
+            <geom name="j2_link_1" type="mesh" mesh="j2_link_1" rgba=".12 .13 .13 1" />
+            <body name="j3_link" pos="0.022577606078 0.0056279986179 -0.24404254059" euler="0 0 0" gravcomp="1">
+              <inertial pos="-0.0111804806309 0.000800836740966 -0.142247845" mass="0.11835253540685874" fullinertia="0.000416182086325 0.000419485020979 4.4547563979e-05 -9.89723764384e-08 -1.93984965161e-05 4.12895993972e-06" />
+              <joint name="j3" type="hinge" axis="1 0 0" limited="true" range="-1.4 1.4" />
+              <geom name="j3_link_0" type="mesh" mesh="j3_link_0" rgba=".80 .82 .78 1" />
+              <geom name="j3_link_1" type="mesh" mesh="j3_link_1" rgba=".12 .13 .13 1" />
+              <body name="yaw_link" pos="-0.021687162078 0.0019628728447 -0.1820969283" euler="0 0 0" gravcomp="1">
+                <inertial pos="0.00710940530629 0.000721570085898 -0.0510699552981" mass="0.08532370265113517" fullinertia="4.62341701753e-05 3.76531448934e-05 3.5908681617e-05 8.45641664962e-07 3.95930969836e-06 -5.41714340884e-06" />
+                <joint name="yaw" type="hinge" axis="-0 -1 -0" limited="true" range="-1.83259571459 1.74532925199" />
+                <geom name="yaw_link_0" type="mesh" mesh="yaw_link_0" rgba=".12 .13 .13 1" />
+                <body name="pitch_link" pos="0.008898359 0.008898359 -0.0581" euler="0 0 0" gravcomp="1">
+                  <inertial pos="-0.00112737518631 -0.00576378406648 -0.0624807572657" mass="0.08801182136377572" fullinertia="5.50163183466e-05 6.14330886061e-05 3.03652069108e-05 -1.07335139622e-06 -8.85463190568e-06 -2.70259590986e-06" />
+                  <joint name="pitch" type="hinge" axis="-1 -0 -0" limited="true" range="-1.57079632679 1.57079632679" />
+                  <geom name="pitch_link_0" type="mesh" mesh="pitch_link_0" rgba=".12 .13 .13 1" />
+                  <body name="roll_link" pos="-0.003788803 0.003 -0.099367549" euler="0 0 0" gravcomp="1">
+                    <inertial pos="5.2263106345e-05 0.000268789049767 -0.0380192139462" mass="0.1147481644237297" fullinertia="0.000157024552862 0.000147231650959 0.000175237878416 -7.83504150315e-07 -9.51835941111e-07 1.29362983019e-05" />
+                    <joint name="roll" type="hinge" axis="-0 -0 -1" limited="true" range="-2.35619449019 2.35619449019" />
+                    <geom name="roll_link_0" type="mesh" mesh="roll_link_0" rgba=".80 .82 .78 1" />
+                    <geom name="roll_link_1" type="mesh" mesh="roll_link_1" rgba=".12 .13 .13 1" />
+                    <body name="grip_link" pos="5.5511151231e-17 0.009067549 -0.092132451" euler="0 0 0" gravcomp="1">
+                      <inertial pos="4.4566334274e-05 -0.00101815237423 0.0353154910666" mass="0.005094357985336192" fullinertia="2.55100904914e-07 2.52127884051e-07 2.53538877356e-07 3.91312491086e-11 8.74416478994e-10 -1.99339999082e-08" />
+                      <joint name="grip" type="hinge" axis="0 0 1" limited="true" range="-1.5 1.5" />
+                      <geom name="grip_link_0" type="mesh" mesh="grip_link_0" rgba=".80 .82 .78 1" />
+                      <geom name="grip_link_1" type="mesh" mesh="grip_link_1" rgba=".12 .13 .13 1" />
+                    </body>
+                    <body name="finger1_link" pos="5.5511151231e-17 0.009067549 -0.092132451" euler="0 0 0" gravcomp="1">
+                      <inertial pos="0.0248698333968 0.0018786830611 -0.00418663285428" mass="0.0252404038110889" fullinertia="2.99196179307e-05 3.03190015124e-05 1.23679974676e-05 1.83377456396e-06 2.22843676616e-06 -3.39878359941e-06" />
+                      <joint name="finger1" type="slide" axis="1 0 0" limited="true" range="-0.02 0.02" />
+                      <geom name="finger1_link_0" type="mesh" mesh="finger1_link_0" rgba=".80 .82 .78 1" />
+                    </body>
+                    <body name="finger2_link" pos="5.5511151231e-17 0.009067549 -0.092132451" euler="0 0 0" gravcomp="1">
+                      <inertial pos="-0.038231363595 -0.00588754944922 -0.00412410941279" mass="0.02525581996593279" fullinertia="3.00160427152e-05 3.04371043642e-05 1.24007736011e-05 1.83306840646e-06 -2.26161300368e-06 3.42132732045e-06" />
+                      <joint name="finger2" type="slide" axis="1 0 0" limited="true" range="-0.02 0.02" />
+                      <geom name="finger2_link_0" type="mesh" mesh="finger2_link_0" rgba=".80 .82 .78 1" />
+                    </body>
+                    <site name="tool_point" pos="0 0 -.16" size=".006" rgba=".8 .75 .3 1" />
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="fixed_kinect">
+        <geom name="kinect_base_visual" type="mesh" mesh="kinect_base" rgba=".16 .18 .18 1" />
+        <geom name="kinect_base_clearance_proxy" type="box" pos="-0.0008825719999999981 0.001973965999999997 0.485" size="0.043513272 0.036513198999999996 0.013260287999999981" group="3" rgba=".7 .2 .5 .18" />
+        <geom name="kinect_head_visual" type="mesh" mesh="kinect_head" rgba=".16 .18 .18 1" />
+        <geom name="kinect_head_clearance_proxy" type="box" pos="-0.0008825860000000046 0.004903112000000001 0.5109473330000001" size="0.14100999999999997 0.032801465 0.03342165600000005" group="3" rgba=".7 .2 .5 .18" />
+      </body>
+    </body>
+    <light pos="0 -1 1.2" dir="0 1 -1" diffuse=".6 .6 .6" />
+    <camera name="overview" pos="1.1 -1.5 .65" xyaxes=".806 .591 0 -.11 .15 .982" />
+    <geom name="work_surface_left_rail" type="box" pos="-0.0708 0.1453 -0.0500999993831" size="0.0125 0.2286 0.03" rgba=".78 .78 .72 1" contype="1" conaffinity="2" density="0" friction=".6 .005 .0001" solref=".01 1" />
+    <geom name="work_surface_right_rail" type="box" pos="0.8186 0.1453 -0.0500999993831" size="0.0125 0.2286 0.03" rgba=".78 .78 .72 1" contype="1" conaffinity="2" density="0" friction=".6 .005 .0001" solref=".01 1" />
+    <geom name="work_surface_front_rail" type="box" pos="0.3739 -0.0708 -0.0500999993831" size="0.4572 0.0125 0.03" rgba=".78 .78 .72 1" contype="1" conaffinity="2" density="0" friction=".6 .005 .0001" solref=".01 1" />
+    <geom name="work_surface_rear_rail" type="box" pos="0.3739 0.3614 -0.0500999993831" size="0.4572 0.0125 0.03" rgba=".78 .78 .72 1" contype="1" conaffinity="2" density="0" friction=".6 .005 .0001" solref=".01 1" />
+    <geom name="work_surface_middle_x_rail" type="box" pos="0.3739 0.1453 -0.0500999993831" size="0.0125 0.2286 0.03" rgba=".78 .78 .72 1" contype="1" conaffinity="2" density="0" friction=".6 .005 .0001" solref=".01 1" />
+    <geom name="work_surface_middle_y_rail" type="box" pos="0.3739 0.1453 -0.0500999993831" size="0.4572 0.0125 0.03" rgba=".78 .78 .72 1" contype="1" conaffinity="2" density="0" friction=".6 .005 .0001" solref=".01 1" />
+    <geom name="work_surface_bar_00" type="box" pos="-0.0329 0.1453 -0.0500999993831" size="0.0025 0.2036 0.03" rgba=".78 .78 .72 1" contype="1" conaffinity="2" density="0" friction=".6 .005 .0001" solref=".01 1" />
+    <geom name="work_surface_bar_01" type="box" pos="-0.0075 0.1453 -0.0500999993831" size="0.0025 0.2036 0.03" rgba=".78 .78 .72 1" contype="1" conaffinity="2" density="0" friction=".6 .005 .0001" solref=".01 1" />
+    <geom name="work_surface_bar_02" type="box" pos="0.0179 0.1453 -0.0500999993831" size="0.0025 0.2036 0.03" rgba=".78 .78 .72 1" contype="1" conaffinity="2" density="0" friction=".6 .005 .0001" solref=".01 1" />
+    <geom name="work_surface_bar_03" type="box" pos="0.0433 0.1453 -0.0500999993831" size="0.0025 0.2036 0.03" rgba=".78 .78 .72 1" contype="1" conaffinity="2" density="0" friction=".6 .005 .0001" solref=".01 1" />
+    <geom name="work_surface_bar_04" type="box" pos="0.0687 0.1453 -0.0500999993831" size="0.0025 0.2036 0.03" rgba=".78 .78 .72 1" contype="1" conaffinity="2" density="0" friction=".6 .005 .0001" solref=".01 1" />
+    <geom name="work_surface_bar_05" type="box" pos="0.0941 0.1453 -0.0500999993831" size="0.0025 0.2036 0.03" rgba=".78 .78 .72 1" contype="1" conaffinity="2" density="0" friction=".6 .005 .0001" solref=".01 1" />
+    <geom name="work_surface_bar_06" type="box" pos="0.1195 0.1453 -0.0500999993831" size="0.0025 0.2036 0.03" rgba=".78 .78 .72 1" contype="1" conaffinity="2" density="0" friction=".6 .005 .0001" solref=".01 1" />
+    <geom name="work_surface_bar_07" type="box" pos="0.1449 0.1453 -0.0500999993831" size="0.0025 0.2036 0.03" rgba=".78 .78 .72 1" contype="1" conaffinity="2" density="0" friction=".6 .005 .0001" solref=".01 1" />
+    <geom name="work_surface_bar_08" type="box" pos="0.1703 0.1453 -0.0500999993831" size="0.0025 0.2036 0.03" rgba=".78 .78 .72 1" contype="1" conaffinity="2" density="0" friction=".6 .005 .0001" solref=".01 1" />
+    <geom name="work_surface_bar_09" type="box" pos="0.1957 0.1453 -0.0500999993831" size="0.0025 0.2036 0.03" rgba=".78 .78 .72 1" contype="1" conaffinity="2" density="0" friction=".6 .005 .0001" solref=".01 1" />
+    <geom name="work_surface_bar_10" type="box" pos="0.2211 0.1453 -0.0500999993831" size="0.0025 0.2036 0.03" rgba=".78 .78 .72 1" contype="1" conaffinity="2" density="0" friction=".6 .005 .0001" solref=".01 1" />
+    <geom name="work_surface_bar_11" type="box" pos="0.2465 0.1453 -0.0500999993831" size="0.0025 0.2036 0.03" rgba=".78 .78 .72 1" contype="1" conaffinity="2" density="0" friction=".6 .005 .0001" solref=".01 1" />
+    <geom name="work_surface_bar_12" type="box" pos="0.2719 0.1453 -0.0500999993831" size="0.0025 0.2036 0.03" rgba=".78 .78 .72 1" contype="1" conaffinity="2" density="0" friction=".6 .005 .0001" solref=".01 1" />
+    <geom name="work_surface_bar_13" type="box" pos="0.2973 0.1453 -0.0500999993831" size="0.0025 0.2036 0.03" rgba=".78 .78 .72 1" contype="1" conaffinity="2" density="0" friction=".6 .005 .0001" solref=".01 1" />
+    <geom name="work_surface_bar_14" type="box" pos="0.3227 0.1453 -0.0500999993831" size="0.0025 0.2036 0.03" rgba=".78 .78 .72 1" contype="1" conaffinity="2" density="0" friction=".6 .005 .0001" solref=".01 1" />
+    <geom name="work_surface_bar_15" type="box" pos="0.3481 0.1453 -0.0500999993831" size="0.0025 0.2036 0.03" rgba=".78 .78 .72 1" contype="1" conaffinity="2" density="0" friction=".6 .005 .0001" solref=".01 1" />
+    <geom name="work_surface_bar_17" type="box" pos="0.3989 0.1453 -0.0500999993831" size="0.0025 0.2036 0.03" rgba=".78 .78 .72 1" contype="1" conaffinity="2" density="0" friction=".6 .005 .0001" solref=".01 1" />
+    <geom name="work_surface_bar_18" type="box" pos="0.4243 0.1453 -0.0500999993831" size="0.0025 0.2036 0.03" rgba=".78 .78 .72 1" contype="1" conaffinity="2" density="0" friction=".6 .005 .0001" solref=".01 1" />
+    <geom name="work_surface_bar_19" type="box" pos="0.4497 0.1453 -0.0500999993831" size="0.0025 0.2036 0.03" rgba=".78 .78 .72 1" contype="1" conaffinity="2" density="0" friction=".6 .005 .0001" solref=".01 1" />
+    <geom name="work_surface_bar_20" type="box" pos="0.4751 0.1453 -0.0500999993831" size="0.0025 0.2036 0.03" rgba=".78 .78 .72 1" contype="1" conaffinity="2" density="0" friction=".6 .005 .0001" solref=".01 1" />
+    <geom name="work_surface_bar_21" type="box" pos="0.5005 0.1453 -0.0500999993831" size="0.0025 0.2036 0.03" rgba=".78 .78 .72 1" contype="1" conaffinity="2" density="0" friction=".6 .005 .0001" solref=".01 1" />
+    <geom name="work_surface_bar_22" type="box" pos="0.5259 0.1453 -0.0500999993831" size="0.0025 0.2036 0.03" rgba=".78 .78 .72 1" contype="1" conaffinity="2" density="0" friction=".6 .005 .0001" solref=".01 1" />
+    <geom name="work_surface_bar_23" type="box" pos="0.5513 0.1453 -0.0500999993831" size="0.0025 0.2036 0.03" rgba=".78 .78 .72 1" contype="1" conaffinity="2" density="0" friction=".6 .005 .0001" solref=".01 1" />
+    <geom name="work_surface_bar_24" type="box" pos="0.5767 0.1453 -0.0500999993831" size="0.0025 0.2036 0.03" rgba=".78 .78 .72 1" contype="1" conaffinity="2" density="0" friction=".6 .005 .0001" solref=".01 1" />
+    <geom name="work_surface_bar_25" type="box" pos="0.6021 0.1453 -0.0500999993831" size="0.0025 0.2036 0.03" rgba=".78 .78 .72 1" contype="1" conaffinity="2" density="0" friction=".6 .005 .0001" solref=".01 1" />
+    <geom name="work_surface_bar_26" type="box" pos="0.6275 0.1453 -0.0500999993831" size="0.0025 0.2036 0.03" rgba=".78 .78 .72 1" contype="1" conaffinity="2" density="0" friction=".6 .005 .0001" solref=".01 1" />
+    <geom name="work_surface_bar_27" type="box" pos="0.6529 0.1453 -0.0500999993831" size="0.0025 0.2036 0.03" rgba=".78 .78 .72 1" contype="1" conaffinity="2" density="0" friction=".6 .005 .0001" solref=".01 1" />
+    <geom name="work_surface_bar_28" type="box" pos="0.6783 0.1453 -0.0500999993831" size="0.0025 0.2036 0.03" rgba=".78 .78 .72 1" contype="1" conaffinity="2" density="0" friction=".6 .005 .0001" solref=".01 1" />
+    <geom name="work_surface_bar_29" type="box" pos="0.7037 0.1453 -0.0500999993831" size="0.0025 0.2036 0.03" rgba=".78 .78 .72 1" contype="1" conaffinity="2" density="0" friction=".6 .005 .0001" solref=".01 1" />
+    <geom name="work_surface_bar_30" type="box" pos="0.7291 0.1453 -0.0500999993831" size="0.0025 0.2036 0.03" rgba=".78 .78 .72 1" contype="1" conaffinity="2" density="0" friction=".6 .005 .0001" solref=".01 1" />
+    <geom name="work_surface_bar_31" type="box" pos="0.7545 0.1453 -0.0500999993831" size="0.0025 0.2036 0.03" rgba=".78 .78 .72 1" contype="1" conaffinity="2" density="0" friction=".6 .005 .0001" solref=".01 1" />
+    <geom name="work_surface_bar_32" type="box" pos="0.7799 0.1453 -0.0500999993831" size="0.0025 0.2036 0.03" rgba=".78 .78 .72 1" contype="1" conaffinity="2" density="0" friction=".6 .005 .0001" solref=".01 1" />
+    <geom name="work_surface_bar_33" type="box" pos="0.8053 0.1453 -0.0500999993831" size="0.0025 0.2036 0.03" rgba=".78 .78 .72 1" contype="1" conaffinity="2" density="0" friction=".6 .005 .0001" solref=".01 1" />
+    <geom name="work_surface_cross_0" type="box" pos="0.3739 0.031 -0.0500999993831" size="0.4322 0.003 0.03" rgba=".78 .78 .72 1" contype="1" conaffinity="2" density="0" friction=".6 .005 .0001" solref=".01 1" />
+    <geom name="work_surface_cross_1" type="box" pos="0.3739 0.2596 -0.0500999993831" size="0.4322 0.003 0.03" rgba=".78 .78 .72 1" contype="1" conaffinity="2" density="0" friction=".6 .005 .0001" solref=".01 1" />
+    <site name="table_tape_0" type="box" pos="0.45 0.1453 -0.0196999993831" size="0.001 0.04 0.0003" rgba=".25 .28 .22 .95" />
+    <site name="table_tape_1" type="box" pos="0.53 0.1453 -0.0196999993831" size="0.001 0.04 0.0003" rgba=".25 .28 .22 .95" />
+    <site name="table_tape_2" type="box" pos="0.49 0.1053 -0.0196999993831" size="0.04 0.001 0.0003" rgba=".25 .28 .22 .95" />
+    <site name="table_tape_3" type="box" pos="0.49 0.1853 -0.0196999993831" size="0.04 0.001 0.0003" rgba=".25 .28 .22 .95" />
+    <body name="task_cube" pos="0.43 0.1453 -0.00509999938309">
+      <freejoint name="cube_free" />
+      <inertial mass="0.009969473810613763" pos="-2.86533392183e-07 -0.00194350144515 0.000605351749445" fullinertia="1.90360332937e-06 1.90855129585e-06 1.93683701586e-06 3.73480855215e-10 -4.98853056308e-11 5.15004705356e-10" />
+      <geom name="task_cube_collision" type="box" size="0.015 0.015 0.015" rgba=".65 .48 .25 1" contype="2" conaffinity="1" friction=".6 .005 .0001" solref=".01 1" />
+    </body>
+    <site name="surface_reach_goal" type="sphere" pos="0.49 0.1453 0.0399000006169" size=".009" rgba=".48 .2 .35 .7" />
+  </worldbody>
+  <actuator>
+    <position name="j1_ideal_position" joint="j1" kp="40" kv="4" ctrllimited="true" ctrlrange="-0.8 0.8" />
+    <position name="j2_ideal_position" joint="j2" kp="40" kv="4" ctrllimited="true" ctrlrange="-1.2 1.2" />
+    <position name="j3_ideal_position" joint="j3" kp="20" kv="2" ctrllimited="true" ctrlrange="-1.4 1.4" />
+    <position name="yaw_ideal_position" joint="yaw" kp="2" kv="0.1" ctrllimited="true" ctrlrange="-1.83259571459 1.74532925199" />
+    <position name="pitch_ideal_position" joint="pitch" kp="2" kv="0.1" ctrllimited="true" ctrlrange="-1.57079632679 1.57079632679" />
+    <position name="roll_ideal_position" joint="roll" kp="2" kv="0.1" ctrllimited="true" ctrlrange="-2.35619449019 2.35619449019" />
+    <position name="grip_ideal_position" joint="grip" kp="0.05" kv="0.005" ctrllimited="true" ctrlrange="-1.5 1.5" />
+  </actuator>
+  <equality>
+    <joint joint1="finger1" joint2="grip" polycoef="0 0.01 0 0 0" solref=".002 1" />
+    <joint joint1="finger2" joint2="grip" polycoef="0 -0.01 0 0 0" solref=".002 1" />
+  </equality>
+</mujoco>

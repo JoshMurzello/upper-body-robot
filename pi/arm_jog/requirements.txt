@@ -1,0 +1,6 @@
+Flask==3.1.1
+python-can==4.7.0
+numpy==2.2.4
+tqdm==4.67.1
+adafruit-circuitpython-servokit==1.3.24
+robstride-dynamics @ git+https://github.com/ROBSTRIDE-DYNAMICS/Robstride-Dynamics-Python-SDK.git@2abbcd6e4b05e4e9d701ff2a9137af56a70c6d11

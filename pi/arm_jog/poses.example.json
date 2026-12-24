@@ -1,0 +1,15 @@
+{
+  "hand wave": {
+    "rs02": {
+      "j1_shoulder_pitch": -0.01,
+      "j2_shoulder_roll": 2.25,
+      "j3_elbow": 107.73
+    },
+    "servos": {
+      "s1_wrist_yaw": 135.0,
+      "s2_wrist_pitch": 45.0,
+      "s3_wrist_roll": 135.0,
+      "s4_gripper": 167.5
+    }
+  }
+}

@@ -1,0 +1,771 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>6-DOF Right Arm Jog</title>
+  <style>
+    :root {
+      --bg: #181a1f; --panel: #22252c; --border: #323640;
+      --text: #e6e8ed; --muted: #9aa0ad; --accent: #3b82f6;
+      --green: #22c55e; --red: #ef4444; --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg); color: var(--text); padding: 16px;
+    }
+    header {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+      justify-content: space-between; margin-bottom: 14px;
+      padding: 12px 14px; background: var(--panel);
+      border: 1px solid var(--border); border-radius: 10px;
+    }
+    .title-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    h1 { margin: 0; font-size: 1.05rem; }
+    .badge {
+      font-size: 0.72rem; font-weight: 700; padding: 3px 8px;
+      border-radius: 99px; letter-spacing: 0.04em;
+    }
+    .badge.sim { background: rgba(245,158,11,.2); color: var(--amber); }
+    .badge.live { background: rgba(34,197,94,.2); color: var(--green); }
+    .badge.err { background: rgba(239,68,68,.22); color: #fca5a5; }
+    .badge.gp-off { background: #2c313b; color: var(--muted); }
+    .badge.gp-ready { background: rgba(34,197,94,.2); color: var(--green); }
+    .badge.gp-active { background: rgba(59,130,246,.25); color: #93c5fd; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .divider { width: 1px; height: 22px; background: var(--border); margin: 0 2px; }
+    button {
+      background: #2c313b; color: var(--text); border: 1px solid var(--border);
+      padding: 7px 11px; border-radius: 7px; cursor: pointer; font-weight: 600;
+      font-size: 0.82rem;
+    }
+    button:hover:not(:disabled) { background: #363c48; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    button.green { background: #15803d; border-color: #16a34a; color: #fff; }
+    button.warn-btn {
+      background: rgba(245,158,11,.14); border-color: rgba(245,158,11,.55); color: #fcd34d;
+    }
+    button.warn-btn:hover:not(:disabled) { background: rgba(245,158,11,.24); }
+    button.zero-btn { border-color: rgba(245,158,11,.45); color: #fde68a; }
+    button.zero-btn:hover:not(:disabled) { background: rgba(245,158,11,.18); }
+    button.estop {
+      background: var(--red); border-color: #dc2626; color: #fff;
+      font-size: 0.88rem; padding: 8px 16px;
+    }
+    button.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .hint { font-size: 0.78rem; color: var(--muted); margin: 0 0 12px; line-height: 1.45; }
+    .conn-banner {
+      display: none; background: #2d2417; border: 1px solid rgba(245,158,11,.55);
+      color: #fde68a; padding: 9px 12px; border-radius: 8px; margin-bottom: 12px;
+      font-size: 0.84rem;
+    }
+    .conn-banner.offline {
+      background: #3b1d20; border-color: var(--red); color: #fecaca;
+    }
+    .toast {
+      display: none; background: #3b1d20; border: 1px solid var(--red);
+      color: #fecaca; padding: 8px 12px; border-radius: 8px; margin-bottom: 12px;
+      font-size: 0.85rem;
+    }
+    .toast.warn {
+      background: #332714; border-color: var(--amber); color: #fde68a;
+    }
+    .toast.info {
+      background: #172e21; border-color: var(--green); color: #bbf7d0;
+    }
+    .section-title {
+      font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--muted); margin: 16px 0 8px;
+    }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 10px;
+    }
+    .card {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 10px; padding: 12px; transition: border-color .12s, opacity .12s;
+    }
+    .card.selected { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+    .card.offline { opacity: 0.72; }
+    .card-head {
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;
+    }
+    .card-title { font-weight: 700; font-size: 0.92rem; cursor: pointer; }
+    .key-tag {
+      display: inline-block; font-size: 0.7rem; color: var(--muted);
+      border: 1px solid var(--border); border-radius: 4px; padding: 0 5px; margin-right: 6px;
+    }
+    .readout {
+      display: flex; justify-content: space-between; font-size: 0.8rem;
+      color: var(--muted); margin-bottom: 6px; font-variant-numeric: tabular-nums;
+    }
+    .readout strong { color: var(--text); }
+    .err { color: #fca5a5; font-size: 0.75rem; margin-top: 6px; min-height: 1em; }
+    input[type=range] { width: 100%; accent-color: var(--accent); margin: 6px 0; }
+    input[type=range]:disabled { opacity: 0.45; cursor: not-allowed; }
+    .jog-row { display: flex; gap: 6px; align-items: center; margin-top: 6px; }
+    .jog-row input[type=number] {
+      width: 76px; background: #16181d; color: var(--text);
+      border: 1px solid var(--border); border-radius: 6px; padding: 6px; font-size: 0.82rem;
+    }
+    .jog-row input[type=number]:disabled { opacity: 0.45; cursor: not-allowed; }
+    .jog-row .spacer { flex: 1; }
+    .poses-bar {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 10px; padding: 12px; margin-top: 14px;
+    }
+    .pose-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+    .pose-row input[type=text] {
+      background: #16181d; color: var(--text); border: 1px solid var(--border);
+      border-radius: 6px; padding: 7px 9px; font-size: 0.84rem; width: 210px;
+    }
+    .pose-chip {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: #2a2e38; border: 1px solid var(--border); border-radius: 7px; padding: 3px 4px 3px 8px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="title-group">
+      <h1>6-DOF Right Arm Jog</h1>
+      <span id="modeBadge" class="badge sim">CONNECTING...</span>
+      <span id="canBadge" class="badge gp-off" style="display:none;">CAN</span>
+      <span id="gpBadge" class="badge gp-off" title="Open in Chrome/Edge and press any button on a laptop-connected controller">NO GAMEPAD</span>
+    </div>
+    <div class="toolbar">
+      <span style="font-size:.78rem;color:var(--muted);">Step:</span>
+      <span id="stepButtons"></span>
+      <span class="divider"></span>
+      <button id="btnDisconnect" class="warn-btn" onclick="disconnectHardware()" title="Disable RS02 torque, release servos, and close can0 for service">Disconnect</button>
+      <button id="btnReconnect" onclick="reconnectHardware()" title="Reload config.json/poses.json, reopen can0, and verify RS02 responses">Reconnect</button>
+      <span class="divider"></span>
+      <button id="btnEnableAll" class="green" onclick="post('/api/rs02/enable_all')">Enable RS02s</button>
+      <button id="btnHome" onclick="post('/api/home')">Home</button>
+      <button id="btnRelease" onclick="post('/api/servos/release')">Release Servos</button>
+      <button class="estop" onclick="estop()">Disable RS02 (Space)</button>
+    </div>
+  </header>
+
+  <p class="hint">
+    <strong>Space only requests drive disable. Servos stay active. Support the arm and use an independent hardware stop.</strong><br />
+    <strong>Keyboard:</strong> <code>1–7</code> select joint · <code>← / →</code> or <code>A / D</code> jog by step · <code>Space</code> Disable RS02.<br />
+    <strong>Laptop Gamepad (Chrome/Edge):</strong> <code>Start</code> Enable RS02s · Hold <code>LB</code> Move · Hold <code>RB</code> 0.3× slow · <code>B</code> Disable RS02 · <code>X</code> Release servos · <code>LB+Y</code> Home · Sticks = J1/J2/J3/Yaw · D-Pad = Pitch/Roll · LT/RT = Gripper.
+  </p>
+  <div id="connBanner" class="conn-banner"></div>
+  <div id="toast" class="toast"></div>
+
+  <div class="section-title">RobStride RS02 Actuators (CAN · Profile Position Mode)</div>
+  <div id="rsGrid" class="grid"></div>
+
+  <div class="section-title">Wrist &amp; Gripper Servos (PWM · 270°)</div>
+  <div id="svGrid" class="grid"></div>
+
+  <div class="poses-bar">
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+      <strong style="font-size:.86rem;">Saved Poses</strong>
+      <input type="text" id="poseName" placeholder="e.g. Ready, Open, Neutral" />
+      <button id="btnSavePose" class="primary" onclick="savePose()">Save Current</button>
+    </div>
+    <div id="poseList" class="pose-row"></div>
+  </div>
+
+<script>
+const STEPS = [0.5, 1, 5, 10, 15];
+let stepDeg = 5;
+let selectedKey = null;
+let state = null;
+let built = false;
+let draggingId = null;
+let refreshInFlight = false;
+let reconnecting = false;
+let lastPosesKey = "";
+let serverOffline = false;
+
+const GP_RS02_SPEED = 25.0;
+const GP_SERVO_SPEED = 45.0;
+const GP_DEADZONE = 0.16;
+const localTarget = {};
+const lastSent = {};
+const localHoldUntil = {};
+const inFlight = new Set();
+const prevGpButtons = {};
+let lastGpTick = performance.now();
+let lastDisabledWarn = 0;
+
+function isConnected() {
+  return Boolean(state && !serverOffline && (state.sim || state.connected !== false));
+}
+
+function showToast(msg, level = "error") {
+  const el = document.getElementById("toast");
+  if (!msg) { el.style.display = "none"; el.className = "toast"; return; }
+  el.textContent = msg;
+  el.className = level === "info" ? "toast info" : level === "warn" ? "toast warn" : "toast";
+  el.style.display = "block";
+}
+
+function canBadgeClass(canState) {
+  const s = String(canState || "UNKNOWN").toUpperCase();
+  if (s === "ERROR-ACTIVE" || s === "UP") return "badge live";
+  if (s === "ERROR-WARNING" || s === "ERROR-PASSIVE") return "badge sim";
+  if (s === "BUS-OFF" || s === "DOWN" || s === "MISSING" || s === "STOPPED") return "badge err";
+  return "badge gp-off";
+}
+
+async function api(url, method = "GET", body = null) {
+  const opts = { method, headers: {} };
+  if (body !== null) {
+    opts.headers["Content-Type"] = "application/json";
+    opts.body = JSON.stringify(body);
+  }
+  let r, data;
+  try {
+    r = await fetch(url, opts);
+    data = await r.json();
+  } catch {
+    const error = "Command result unknown. Check the hardware independently.";
+    showToast(error, "error");
+    return {ok: false, error};
+  }
+  if (!r.ok || data.ok === false) {
+    const msg = data.error || (data.errors && data.errors.join(" | ")) || `Request failed (${r.status})`;
+    showToast(msg, "error");
+  } else if (data.warnings && data.warnings.length) {
+    showToast(data.warnings.join(" · "), "warn");
+  } else {
+    showToast("");
+  }
+  return data;
+}
+
+const post = (url, body = {}) => api(url, "POST", body).then(refresh);
+const estop = () => api("/api/rs02/disable_all", "POST", {}).then(refresh);
+
+async function disconnectHardware() {
+  if (!state) return;
+  const anyEnabled = state.rs02.some(j => j.enabled) || state.servos.some(s => !s.released);
+  if (anyEnabled) {
+    const ok = confirm(
+      "Disable RS02 torque, release all servos, and disconnect CAN for service?\n\n" +
+      "Make sure the arm is physically supported before clicking OK."
+    );
+    if (!ok) return;
+  }
+  const btn = document.getElementById("btnDisconnect");
+  btn.disabled = true;
+  btn.textContent = "Disconnecting…";
+  try {
+    const data = await api("/api/hardware/disconnect", "POST", {});
+    if (data.ok !== false && data.message) {
+      showToast(data.message, "info");
+    }
+  } finally {
+    btn.textContent = "Disconnect";
+    await refresh();
+  }
+}
+
+async function reconnectHardware() {
+  if (reconnecting) return;
+  reconnecting = true;
+  const btn = document.getElementById("btnReconnect");
+  btn.disabled = true;
+  btn.textContent = "Reconnecting…";
+  try {
+    const data = await api("/api/hardware/reconnect", "POST", {});
+    if (data.ok !== false) {
+      if (data.warnings && data.warnings.length) {
+        showToast(`${data.message || "Connected"} — ${data.warnings.join(" · ")}`, "warn");
+      } else if (data.message) {
+        showToast(data.message, "info");
+      }
+      built = false;
+      lastPosesKey = "";
+    }
+  } catch (err) {
+    showToast(`Reconnect failed: ${err.message || err}`, "error");
+  } finally {
+    reconnecting = false;
+    btn.textContent = "Reconnect";
+    btn.disabled = false;
+    await refresh();
+  }
+}
+
+function renderStepButtons() {
+  const wrap = document.getElementById("stepButtons");
+  wrap.innerHTML = "";
+  for (const s of STEPS) {
+    const b = document.createElement("button");
+    b.textContent = `${s}°`;
+    if (s === stepDeg) b.classList.add("active");
+    b.onclick = () => { stepDeg = s; renderStepButtons(); };
+    wrap.appendChild(b);
+  }
+}
+
+function selectCard(type, id) {
+  selectedKey = { type, id };
+  document.querySelectorAll(".card").forEach(c => {
+    c.classList.toggle("selected", c.dataset.type === type && c.dataset.id === id);
+  });
+}
+
+function buildCards(st) {
+  const rsGrid = document.getElementById("rsGrid");
+  const svGrid = document.getElementById("svGrid");
+  rsGrid.innerHTML = "";
+  svGrid.innerHTML = "";
+
+  st.rs02.forEach((j, idx) => {
+    const num = idx + 1;
+    const card = document.createElement("div");
+    card.className = "card";
+    card.dataset.type = "rs02";
+    card.dataset.id = j.id;
+    card.innerHTML = `
+      <div class="card-head">
+        <span class="card-title"><span class="key-tag">${num}</span>${j.label}</span>
+        <button id="en-${j.id}">Enable</button>
+      </div>
+      <div class="readout">
+        <span>Actual: <strong id="act-${j.id}">0.0°</strong></span>
+        <span>Target: <strong id="tgt-${j.id}">0.0°</strong></span>
+        <span>CAN ${j.can_id}</span>
+      </div>
+      <input type="range" id="rng-${j.id}" min="${j.min_deg}" max="${j.max_deg}" step="0.5" />
+      <div class="jog-row">
+        <button id="dec-${j.id}">− step</button>
+        <input type="number" id="num-${j.id}" min="${j.min_deg}" max="${j.max_deg}" step="0.5" />
+        <button id="go-${j.id}">Go</button>
+        <button id="inc-${j.id}">+ step</button>
+        <span class="spacer"></span>
+        <button id="zer-${j.id}" class="zero-btn" title="Set current position as 0° offset in config.json">Zero</button>
+      </div>
+      <div class="err" id="err-${j.id}"></div>
+    `;
+    rsGrid.appendChild(card);
+
+    card.querySelector(".card-title").onclick = () => selectCard("rs02", j.id);
+    card.querySelector(`#en-${j.id}`).onclick = () => {
+      if (!isConnected()) return;
+      const cur = state.rs02.find(x => x.id === j.id);
+      post(`/api/rs02/${j.id}/${cur.enabled ? "disable" : "enable"}`);
+    };
+    const rng = card.querySelector(`#rng-${j.id}`);
+    rng.onpointerdown = () => { draggingId = `rng-${j.id}`; selectCard("rs02", j.id); };
+    rng.onpointerup = () => { draggingId = null; };
+    rng.onchange = () => {
+      draggingId = null;
+      if (!isConnected()) return;
+      post(`/api/rs02/${j.id}/target`, { deg: parseFloat(rng.value) });
+    };
+    card.querySelector(`#dec-${j.id}`).onclick = () => jogBy("rs02", j.id, -stepDeg);
+    card.querySelector(`#inc-${j.id}`).onclick = () => jogBy("rs02", j.id, +stepDeg);
+    card.querySelector(`#go-${j.id}`).onclick = () => {
+      if (!isConnected()) return;
+      const v = parseFloat(card.querySelector(`#num-${j.id}`).value);
+      if (!Number.isNaN(v)) post(`/api/rs02/${j.id}/target`, { deg: v });
+    };
+    card.querySelector(`#zer-${j.id}`).onclick = () => {
+      if (!isConnected()) return;
+      const cur = state.rs02.find(x => x.id === j.id);
+      const curDeg = cur ? `${cur.actual_deg.toFixed(1)}°` : "current angle";
+      const ok = confirm(
+        `Overwrite zero offset for ${j.label} (CAN ${j.can_id}) in config.json?\n\n` +
+        `Current reading (${curDeg}) will become the new 0.0°.\n` +
+        `Only click OK if this joint is physically parked at its true 0° reference.`
+      );
+      if (ok) post(`/api/rs02/${j.id}/zero`);
+    };
+  });
+
+  st.servos.forEach((s, idx) => {
+    const num = st.rs02.length + idx + 1;
+    const card = document.createElement("div");
+    card.className = "card";
+    card.dataset.type = "servo";
+    card.dataset.id = s.id;
+    card.innerHTML = `
+      <div class="card-head">
+        <span class="card-title"><span class="key-tag">${num}</span>${s.label}</span>
+        <span id="sstat-${s.id}" style="font-size:.74rem;color:var(--muted);">CH ${s.channel}</span>
+      </div>
+      <div class="readout">
+        <span>Angle: <strong id="sang-${s.id}">135.0°</strong></span>
+        <span>Range: ${s.min_deg}°–${s.max_deg}°</span>
+      </div>
+      <input type="range" id="srng-${s.id}" min="${s.min_deg}" max="${s.max_deg}" step="0.5" />
+      <div class="jog-row">
+        <button id="sdec-${s.id}">− step</button>
+        <input type="number" id="snum-${s.id}" min="${s.min_deg}" max="${s.max_deg}" step="0.5" />
+        <button id="sgo-${s.id}">Go</button>
+        <button id="sinc-${s.id}">+ step</button>
+        <span class="spacer"></span>
+        <button id="shom-${s.id}">Home</button>
+      </div>
+      <div class="err" id="serr-${s.id}"></div>
+    `;
+    svGrid.appendChild(card);
+
+    card.querySelector(".card-title").onclick = () => selectCard("servo", s.id);
+    const rng = card.querySelector(`#srng-${s.id}`);
+    rng.onpointerdown = () => { draggingId = `srng-${s.id}`; selectCard("servo", s.id); };
+    rng.oninput = () => {
+      if (!isConnected()) return;
+      post(`/api/servo/${s.id}/target`, { deg: parseFloat(rng.value) });
+    };
+    rng.onpointerup = () => { draggingId = null; };
+    rng.onchange = () => { draggingId = null; };
+    card.querySelector(`#sdec-${s.id}`).onclick = () => jogBy("servo", s.id, -stepDeg);
+    card.querySelector(`#sinc-${s.id}`).onclick = () => jogBy("servo", s.id, +stepDeg);
+    card.querySelector(`#sgo-${s.id}`).onclick = () => {
+      if (!isConnected()) return;
+      const v = parseFloat(card.querySelector(`#snum-${s.id}`).value);
+      if (!Number.isNaN(v)) post(`/api/servo/${s.id}/target`, { deg: v });
+    };
+    card.querySelector(`#shom-${s.id}`).onclick = () => {
+      if (!isConnected()) return;
+      post(`/api/servo/${s.id}/target`, { deg: s.home_deg });
+    };
+  });
+
+  if (selectedKey) {
+    selectCard(selectedKey.type, selectedKey.id);
+  } else if (st.rs02.length) {
+    selectCard("rs02", st.rs02[0].id);
+  }
+  built = true;
+}
+
+function jogBy(type, id, delta) {
+  if (!isConnected()) return;
+  if (type === "rs02") {
+    const j = state.rs02.find(x => x.id === id);
+    if (!j) return;
+    post(`/api/rs02/${id}/target`, { deg: j.target_deg + delta });
+  } else {
+    const s = state.servos.find(x => x.id === id);
+    if (!s) return;
+    post(`/api/servo/${id}/target`, { deg: s.angle_deg + delta });
+  }
+}
+
+function renderPoses(poses, connected) {
+  const key = JSON.stringify({ poses: poses || {}, connected });
+  if (key === lastPosesKey) return;
+  lastPosesKey = key;
+
+  const wrap = document.getElementById("poseList");
+  wrap.innerHTML = "";
+  const names = Object.keys(poses || {});
+  if (!names.length) {
+    const span = document.createElement("span");
+    span.style.cssText = "font-size:.8rem;color:var(--muted);";
+    span.textContent = "No saved poses yet.";
+    wrap.appendChild(span);
+    return;
+  }
+  for (const name of names) {
+    const chip = document.createElement("span");
+    chip.className = "pose-chip";
+    const go = document.createElement("button");
+    go.textContent = name;
+    go.disabled = !connected;
+    go.onclick = () => {
+      if (!isConnected()) return;
+      post(`/api/poses/${encodeURIComponent(name)}/go`);
+    };
+    const del = document.createElement("button");
+    del.textContent = "×";
+    del.onclick = () => api(`/api/poses/${encodeURIComponent(name)}`, "DELETE", {}).then(refresh);
+    chip.append(go, del);
+    wrap.appendChild(chip);
+  }
+}
+
+function savePose() {
+  if (!isConnected()) return;
+  const input = document.getElementById("poseName");
+  const name = input.value.trim();
+  if (!name) return;
+  post("/api/poses", { name }).then(() => { input.value = ""; });
+}
+
+function setControlsDisabled(disabled, simMode) {
+  document.getElementById("btnEnableAll").disabled = disabled;
+  document.getElementById("btnHome").disabled = disabled;
+  document.getElementById("btnRelease").disabled = disabled;
+  document.getElementById("btnSavePose").disabled = disabled;
+  document.getElementById("btnDisconnect").disabled = disabled || simMode;
+  document.getElementById("btnReconnect").disabled = reconnecting;
+
+  document.querySelectorAll(".card").forEach(c => c.classList.toggle("offline", disabled));
+  if (!state) return;
+  for (const j of state.rs02) {
+    for (const prefix of ["en-", "rng-", "dec-", "num-", "go-", "inc-", "zer-"]) {
+      const el = document.getElementById(`${prefix}${j.id}`);
+      if (el) el.disabled = disabled;
+    }
+  }
+  for (const s of state.servos) {
+    for (const prefix of ["srng-", "sdec-", "snum-", "sgo-", "sinc-", "shom-"]) {
+      const el = document.getElementById(`${prefix}${s.id}`);
+      if (el) el.disabled = disabled;
+    }
+  }
+}
+
+async function refresh() {
+  if (refreshInFlight) return;
+  refreshInFlight = true;
+  try {
+    const r = await fetch("/api/state", { cache: "no-store" });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    state = await r.json();
+    serverOffline = false;
+    if (!built) buildCards(state);
+
+    const connected = isConnected();
+    const badge = document.getElementById("modeBadge");
+    const canBadge = document.getElementById("canBadge");
+    const banner = document.getElementById("connBanner");
+
+    if (state.sim) {
+      badge.textContent = "SIMULATION";
+      badge.className = "badge sim";
+      canBadge.style.display = "none";
+      banner.style.display = "none";
+    } else if (connected) {
+      const onlineCount = state.rs02.filter(j => !j.error && j.last_seen !== null).length;
+      const total = state.rs02.length;
+      badge.textContent = `LIVE HARDWARE (${onlineCount}/${total})`;
+      badge.className = onlineCount === total ? "badge live" : "badge sim";
+      canBadge.style.display = "inline-block";
+      canBadge.textContent = `CAN ${state.can_state || "UNKNOWN"}`;
+      canBadge.className = canBadgeClass(state.can_state);
+      canBadge.title = state.connection_message || "";
+      banner.style.display = "none";
+    } else {
+      badge.textContent = "DISCONNECTED";
+      badge.className = "badge err";
+      canBadge.style.display = "inline-block";
+      canBadge.textContent = `CAN ${state.can_state || "UNKNOWN"}`;
+      canBadge.className = canBadgeClass(state.can_state);
+      banner.textContent = state.connection_message || "Hardware disconnected. Support the arm and review the safety guide.";
+      banner.className = "conn-banner";
+      banner.style.display = "block";
+    }
+
+    setControlsDisabled(!connected, Boolean(state.sim));
+
+    const now = performance.now();
+    const focused = document.activeElement ? document.activeElement.id : null;
+
+    for (const j of state.rs02) {
+      const holding = now < (localHoldUntil[j.id] || 0);
+      if (!holding) {
+        localTarget[j.id] = j.target_deg;
+        lastSent[j.id] = j.target_deg;
+      }
+      const dispTarget = holding ? localTarget[j.id] : j.target_deg;
+
+      const enBtn = document.getElementById(`en-${j.id}`);
+      enBtn.textContent = j.enabled ? "Disable" : "Enable";
+      enBtn.className = j.enabled ? "green" : "";
+      document.getElementById(`act-${j.id}`).textContent = `${j.actual_deg.toFixed(1)}°`;
+      document.getElementById(`tgt-${j.id}`).textContent = `${dispTarget.toFixed(1)}°`;
+      document.getElementById(`err-${j.id}`).textContent = j.error || "";
+      const rngId = `rng-${j.id}`;
+      if (draggingId !== rngId && focused !== rngId) {
+        document.getElementById(rngId).value = dispTarget.toFixed(1);
+      }
+      const numId = `num-${j.id}`;
+      if (focused !== numId) {
+        document.getElementById(numId).value = dispTarget.toFixed(1);
+      }
+    }
+
+    for (const s of state.servos) {
+      const holding = now < (localHoldUntil[s.id] || 0);
+      if (!holding) {
+        localTarget[s.id] = s.angle_deg;
+        lastSent[s.id] = s.angle_deg;
+      }
+      const dispAngle = holding ? localTarget[s.id] : s.angle_deg;
+
+      document.getElementById(`sang-${s.id}`).textContent = `${dispAngle.toFixed(1)}°`;
+      document.getElementById(`sstat-${s.id}`).textContent = s.released ? `CH ${s.channel} · LIMP` : `CH ${s.channel}`;
+      document.getElementById(`serr-${s.id}`).textContent = s.error || "";
+      const rngId = `srng-${s.id}`;
+      if (draggingId !== rngId && focused !== rngId) {
+        document.getElementById(rngId).value = dispAngle.toFixed(1);
+      }
+      const numId = `snum-${s.id}`;
+      if (focused !== numId) {
+        document.getElementById(numId).value = dispAngle.toFixed(1);
+      }
+    }
+
+    renderPoses(state.poses, connected);
+  } catch (_err) {
+    serverOffline = true;
+    const badge = document.getElementById("modeBadge");
+    badge.textContent = "SERVER OFFLINE";
+    badge.className = "badge err";
+    const banner = document.getElementById("connBanner");
+    banner.textContent = "Lost connection to app.py on the Pi. Check that the server is running.";
+    banner.className = "conn-banner offline";
+    banner.style.display = "block";
+    setControlsDisabled(true, false);
+    if (state) renderPoses(state.poses, false);
+  } finally {
+    refreshInFlight = false;
+  }
+}
+
+function applyDeadzone(v, dz = GP_DEADZONE) {
+  if (Math.abs(v) < dz) return 0;
+  return Math.sign(v) * (Math.abs(v) - dz) / (1 - dz);
+}
+
+function clamp(v, lo, hi) {
+  return Math.max(lo, Math.min(hi, v));
+}
+
+function gpRisingEdge(gp, idx) {
+  const cur = Boolean(gp.buttons[idx] && gp.buttons[idx].pressed);
+  const was = Boolean(prevGpButtons[idx]);
+  prevGpButtons[idx] = cur;
+  return cur && !was;
+}
+
+function queueGamepadMove(type, id, deg) {
+  const rounded = Number(deg.toFixed(2));
+  if (inFlight.has(id) || Math.abs(rounded - (lastSent[id] ?? rounded)) < 0.15) return;
+  inFlight.add(id);
+  lastSent[id] = rounded;
+  const url = type === "rs02" ? `/api/rs02/${id}/target` : `/api/servo/${id}/target`;
+  api(url, "POST", { deg: rounded }).finally(() => inFlight.delete(id));
+}
+
+function gamepadTick() {
+  const now = performance.now();
+  const dt = Math.min(0.2, (now - lastGpTick) / 1000);
+  lastGpTick = now;
+
+  const gpBadge = document.getElementById("gpBadge");
+  const pads = navigator.getGamepads ? Array.from(navigator.getGamepads()).filter(Boolean) : [];
+  if (!pads.length || !state) {
+    gpBadge.textContent = "NO GAMEPAD";
+    gpBadge.className = "badge gp-off";
+    return;
+  }
+
+  const gp = pads[0];
+  const connected = isConnected();
+  const deadman = Boolean(gp.buttons[4]?.pressed);
+  gpBadge.textContent = !connected
+    ? "GAMEPAD PAUSED"
+    : deadman
+      ? "GAMEPAD ACTIVE (LB)"
+      : "GAMEPAD READY";
+  gpBadge.className = `badge ${!connected ? "gp-off" : deadman ? "gp-active" : "gp-ready"}`;
+
+  const bEdge = gpRisingEdge(gp, 1);
+  const startEdge = gpRisingEdge(gp, 9);
+  const xEdge = gpRisingEdge(gp, 2);
+  const yEdge = gpRisingEdge(gp, 3);
+
+  if (bEdge) { estop(); return; }
+  if (!connected) return;
+  if (startEdge) { post("/api/rs02/enable_all"); return; }
+  if (xEdge) { post("/api/servos/release"); return; }
+  if (!deadman) return;
+  if (yEdge) { post("/api/home"); return; }
+
+  const scale = gp.buttons[5]?.pressed ? 0.3 : 1.0;
+  const [j1, j2, j3] = state.rs02;
+  const [sYaw, sPitch, sRoll, sGrip] = state.servos;
+
+  const rsCmds = [
+    [j1, -applyDeadzone(gp.axes[1] || 0)],
+    [j2,  applyDeadzone(gp.axes[0] || 0)],
+    [j3, -applyDeadzone(gp.axes[3] || 0)],
+  ];
+
+  const dpadY = (gp.buttons[12]?.pressed ? 1 : 0) - (gp.buttons[13]?.pressed ? 1 : 0);
+  const dpadX = (gp.buttons[15]?.pressed ? 1 : 0) - (gp.buttons[14]?.pressed ? 1 : 0);
+  const trig = (gp.buttons[7]?.value || 0) - (gp.buttons[6]?.value || 0);
+
+  const svCmds = [
+    [sYaw,   applyDeadzone(gp.axes[2] || 0)],
+    [sPitch, dpadY],
+    [sRoll,  dpadX],
+    [sGrip,  trig],
+  ];
+
+  for (const [j, vel] of rsCmds) {
+    if (!j || Math.abs(vel) < 0.001) continue;
+    if (!j.enabled) {
+      if (now - lastDisabledWarn > 2000) {
+        showToast(`${j.label} is disabled — press Start on controller to enable RS02s.`, "warn");
+        lastDisabledWarn = now;
+      }
+      continue;
+    }
+    const cur = localTarget[j.id] ?? j.target_deg;
+    const next = clamp(cur + vel * GP_RS02_SPEED * scale * dt, j.min_deg, j.max_deg);
+    localTarget[j.id] = next;
+    localHoldUntil[j.id] = now + 400;
+    document.getElementById(`tgt-${j.id}`).textContent = `${next.toFixed(1)}°`;
+    document.getElementById(`rng-${j.id}`).value = next.toFixed(1);
+    queueGamepadMove("rs02", j.id, next);
+  }
+
+  for (const [s, vel] of svCmds) {
+    if (!s || Math.abs(vel) < 0.001) continue;
+    const cur = localTarget[s.id] ?? s.angle_deg;
+    const next = clamp(cur + vel * GP_SERVO_SPEED * scale * dt, s.min_deg, s.max_deg);
+    localTarget[s.id] = next;
+    localHoldUntil[s.id] = now + 400;
+    document.getElementById(`sang-${s.id}`).textContent = `${next.toFixed(1)}°`;
+    document.getElementById(`srng-${s.id}`).value = next.toFixed(1);
+    queueGamepadMove("servo", s.id, next);
+  }
+}
+
+document.addEventListener("keydown", (e) => {
+  const tag = (e.target.tagName || "").toLowerCase();
+  const inText = tag === "input" && e.target.type === "text";
+
+  if (e.code === "Space" && !inText) {
+    e.preventDefault();
+    estop();
+    return;
+  }
+  if (tag === "input" || !state) return;
+
+  const idx = parseInt(e.key, 10);
+  if (idx >= 1 && idx <= state.rs02.length) {
+    selectCard("rs02", state.rs02[idx - 1].id);
+  } else if (idx > state.rs02.length && idx <= state.rs02.length + state.servos.length) {
+    selectCard("servo", state.servos[idx - state.rs02.length - 1].id);
+  } else if (selectedKey && (e.key === "ArrowLeft" || e.key.toLowerCase() === "a")) {
+    e.preventDefault();
+    jogBy(selectedKey.type, selectedKey.id, -stepDeg);
+  } else if (selectedKey && (e.key === "ArrowRight" || e.key.toLowerCase() === "d")) {
+    e.preventDefault();
+    jogBy(selectedKey.type, selectedKey.id, +stepDeg);
+  }
+});
+
+renderStepButtons();
+refresh();
+setInterval(refresh, 200);
+setInterval(gamepadTick, 50);
+</script>
+</body>
+</html>

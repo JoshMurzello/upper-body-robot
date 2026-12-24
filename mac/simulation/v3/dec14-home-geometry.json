@@ -1,0 +1,45 @@
+{
+  "schema": "home_bench_tape_v1",
+  "date_local": "2026-12-14",
+  "source": "User tape measurements at the relocated home bench. A endpoints confirmed separately by the user.",
+  "physical_execution_enabled": false,
+  "inches": {
+    "length": 36,
+    "width": 18,
+    "upper_thickness": 2.5,
+    "A_shoulder_above_top": 12.75,
+    "clear_opening": 16,
+    "C_lower_edge_protrusion": 0
+  },
+  "approximate": [
+    "upper_thickness",
+    "A_shoulder_above_top",
+    "clear_opening",
+    "B_top_to_top"
+  ],
+  "reference": {
+    "zero": "Upper face supporting the cube. Positive Z upward.",
+    "A": "Vertical from that face to the centre of the upper round joint (J2) in the observed pose.",
+    "B": "Upper top to lower top. Tape reported upper underside to lower top, so add the upper thickness once.",
+    "C": "Arm-side front edges are flush. Positive would project toward the hanging arm."
+  },
+  "mm": {
+    "length": 914.4,
+    "width": 457.2,
+    "upper_thickness": 63.5,
+    "A_shoulder_above_top": 323.85,
+    "clear_opening": 406.4,
+    "B_top_to_top": 469.9,
+    "C_lower_edge_protrusion": 0,
+    "upper_underside_z": -63.5,
+    "lower_top_z": -469.9
+  },
+  "unmeasured": {
+    "lower_thickness_mm": null,
+    "base_pose_on_home_shelf": null,
+    "cube_center_on_home_shelf_mm": null,
+    "cube_support_height_offset_mm": null,
+    "home_reference_after_reboot": null
+  },
+  "scope": "Shelf alignment describes the edges only. The cube's local support, bars and tape are separate. The December 12 frame, pose fit and cube location are not current physical coordinates."
+}

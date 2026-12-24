@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.stl binary
+*.step binary
+*.3mf binary
+*.xlsx binary
+*.png binary
+*.f3d binary

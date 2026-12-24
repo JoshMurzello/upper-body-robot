@@ -1,0 +1,120 @@
+<mujoco model="V3 CAD • offline stop experiment">
+  <compiler angle="radian" meshdir="meshes" inertiafromgeom="false" balanceinertia="true" />
+  <option timestep="0.001" integrator="implicitfast" iterations="50" tolerance="1e-10" gravity="0 0 -9.81" />
+  <visual>
+    <global offwidth="1920" offheight="1080" azimuth="132" elevation="-16" />
+    <quality offsamples="4" shadowsize="2048" />
+    <headlight ambient=".43 .43 .46" diffuse=".37 .37 .38" specular=".15 .15 .15" />
+    <map znear=".001" zfar="20" shadowscale=".8" />
+  </visual>
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1=".60 .71 .80" rgb2=".89 .93 .96" width="512" height="3072" />
+    <mesh name="housing" file="housing.stl" />
+    <mesh name="J1_socket" file="J1_socket.stl" />
+    <mesh name="left_socket" file="left_socket.stl" />
+    <mesh name="base" file="base.stl" />
+    <mesh name="Pi_cover" file="Pi_cover.stl" />
+    <mesh name="tray_top" file="tray_top.stl" />
+    <mesh name="tray_low" file="tray_low.stl" />
+    <mesh name="motor1" file="motor1.stl" />
+    <mesh name="Kinect_foot" file="Kinect_foot.stl" />
+    <mesh name="Kinect" file="Kinect.stl" />
+    <mesh name="pcb" file="pcb.stl" />
+    <mesh name="J1_output_J2_socket" file="J1_output_J2_socket.stl" />
+    <mesh name="motor2" file="motor2.stl" />
+    <mesh name="J2_output" file="J2_output.stl" />
+    <mesh name="upper" file="upper.stl" />
+    <mesh name="elbow_socket" file="elbow_socket.stl" />
+    <mesh name="motor3" file="motor3.stl" />
+    <mesh name="elbow_output" file="elbow_output.stl" />
+    <mesh name="forearm" file="forearm.stl" />
+    <mesh name="nut_carrier" file="nut_carrier.stl" />
+    <mesh name="wrist_adapter" file="wrist_adapter.stl" />
+    <mesh name="pitch_yoke" file="pitch_yoke.stl" />
+    <mesh name="roll_yoke" file="roll_yoke.stl" />
+    <mesh name="gripper" file="gripper.stl" />
+    <mesh name="pinion" file="pinion.stl" />
+    <mesh name="finger1" file="finger1.stl" />
+    <mesh name="finger2" file="finger2.stl" />
+    <mesh name="yaw_servo" file="yaw_servo.stl" />
+    <mesh name="pitch_servo" file="pitch_servo.stl" />
+    <mesh name="roll_servo" file="roll_servo.stl" />
+    <mesh name="grip_servo" file="grip_servo.stl" />
+    <mesh name="camera" file="camera.stl" />
+  </asset>
+  <worldbody>
+    <light pos="1 -1 2" dir="-.4 .5 -1" type="directional" diffuse=".48 .48 .48" specular=".28 .28 .28" />
+    <body name="stand" pos=".098712 .083537 0" euler="0 0 1.5476707168">
+      <geom name="post" rgba=".13 .18 .23 1" contype="0" conaffinity="0" type="box" size="0.02 0.02 0.2386" pos="0 0.01 0.2386" />
+      <geom name="housing" rgba=".84 .88 .91 1" contype="0" conaffinity="0" type="mesh" mesh="housing" pos="0 0 0.0201" />
+      <geom name="J1_socket" rgba=".08 .47 .54 1" contype="0" conaffinity="0" type="mesh" mesh="J1_socket" pos="0 0 0.0201" />
+      <geom name="left_socket" rgba=".08 .47 .54 1" contype="0" conaffinity="0" type="mesh" mesh="left_socket" pos="0 0 0.0201" />
+      <geom name="base" rgba=".15 .19 .24 1" contype="0" conaffinity="0" type="mesh" mesh="base" pos="0 0 0.0201" />
+      <geom name="Pi_cover" rgba=".84 .88 .91 1" contype="0" conaffinity="0" type="mesh" mesh="Pi_cover" pos="0 0 0.0201" />
+      <geom name="tray_top" rgba=".96 .54 .16 1" contype="0" conaffinity="0" type="mesh" mesh="tray_top" pos="0 0 0.0201" />
+      <geom name="tray_low" rgba=".96 .54 .16 1" contype="0" conaffinity="0" type="mesh" mesh="tray_low" pos="0 0 0.0201" />
+      <geom name="motor1" rgba=".15 .19 .24 1" contype="0" conaffinity="0" type="mesh" mesh="motor1" pos="0 0 0.0201" />
+      <geom name="Kinect_foot" rgba=".15 .19 .24 1" contype="0" conaffinity="0" type="mesh" mesh="Kinect_foot" pos="0 0 0.0201" />
+      <geom name="Kinect" rgba=".15 .19 .24 1" contype="0" conaffinity="0" type="mesh" mesh="Kinect" pos="0 0 0.0201" />
+      <geom name="pcb" rgba=".84 .88 .91 1" contype="0" conaffinity="0" type="mesh" mesh="pcb" pos="0 0 0.0201" />
+      <body name="link1" pos="-0.0815897045 0.0086932933529 0.41258179281" gravcomp="1">
+        <inertial mass="0.405" pos="-0.0668 0.0067 0.0008" diaginertia="0.00031 0.00023 0.0002" />
+        <joint name="J1" type="hinge" axis="1 0 0" damping=".18" armature=".012" />
+        <geom name="J1_output_J2_socket" rgba=".08 .47 .54 1" contype="0" conaffinity="0" type="mesh" mesh="J1_output_J2_socket" pos="0 0 0" />
+        <geom name="motor2" rgba=".15 .19 .24 1" contype="0" conaffinity="0" type="mesh" mesh="motor2" pos="0 0 0" />
+        <body name="link2" pos="-0.0684102955 -0.0086932933529 -9.23239293e-05" gravcomp="1">
+          <inertial mass="0.463" pos="0.0034 0.0057 -0.225" diaginertia="0.00162 0.00152 0.00023" />
+          <joint name="J2" type="hinge" axis="0 1 0" damping=".18" armature=".012" />
+          <geom name="J2_output" rgba=".08 .47 .54 1" contype="0" conaffinity="0" type="mesh" mesh="J2_output" pos="0 0 0" />
+          <geom name="upper" rgba=".84 .88 .91 1" contype="0" conaffinity="0" type="mesh" mesh="upper" pos="0 0 0" />
+          <geom name="elbow_socket" rgba=".08 .47 .54 1" contype="0" conaffinity="0" type="mesh" mesh="elbow_socket" pos="0 0 0" />
+          <geom name="motor3" rgba=".15 .19 .24 1" contype="0" conaffinity="0" type="mesh" mesh="motor3" pos="0 0 0" />
+          <body name="link3" pos="0.02257760608 0.0050340915867 -0.24399971056" gravcomp="1">
+            <inertial mass="0.46" pos="-0.014 0.005 -0.288" diaginertia="0.0067 0.0066 0.00062" />
+            <joint name="J3" type="hinge" axis="1 0 0" damping=".18" armature=".012" />
+            <geom name="elbow_output" rgba=".08 .47 .54 1" contype="0" conaffinity="0" type="mesh" mesh="elbow_output" pos="0 0 0" />
+            <geom name="forearm" rgba=".84 .88 .91 1" contype="0" conaffinity="0" type="mesh" mesh="forearm" pos="0 0 0" />
+            <geom name="nut_carrier" rgba=".96 .54 .16 1" contype="0" conaffinity="0" type="mesh" mesh="nut_carrier" pos="0 0 0" />
+            <geom name="wrist_adapter" rgba=".84 .88 .91 1" contype="0" conaffinity="0" type="mesh" mesh="wrist_adapter" pos="0 0 0" />
+            <geom name="pitch_yoke" rgba=".84 .88 .91 1" contype="0" conaffinity="0" type="mesh" mesh="pitch_yoke" pos="0 0 0" />
+            <geom name="roll_yoke" rgba=".84 .88 .91 1" contype="0" conaffinity="0" type="mesh" mesh="roll_yoke" pos="0 0 0" />
+            <geom name="gripper" rgba=".84 .88 .91 1" contype="0" conaffinity="0" type="mesh" mesh="gripper" pos="0 0 0" />
+            <geom name="pinion" rgba=".15 .19 .24 1" contype="0" conaffinity="0" type="mesh" mesh="pinion" pos="0 0 0" />
+            <geom name="finger1" rgba=".84 .88 .91 1" contype="0" conaffinity="0" type="mesh" mesh="finger1" pos="0 0 0" />
+            <geom name="finger2" rgba=".84 .88 .91 1" contype="0" conaffinity="0" type="mesh" mesh="finger2" pos="0 0 0" />
+            <geom name="yaw_servo" rgba=".15 .19 .24 1" contype="0" conaffinity="0" type="mesh" mesh="yaw_servo" pos="0 0 0" />
+            <geom name="pitch_servo" rgba=".15 .19 .24 1" contype="0" conaffinity="0" type="mesh" mesh="pitch_servo" pos="0 0 0" />
+            <geom name="roll_servo" rgba=".15 .19 .24 1" contype="0" conaffinity="0" type="mesh" mesh="roll_servo" pos="0 0 0" />
+            <geom name="grip_servo" rgba=".15 .19 .24 1" contype="0" conaffinity="0" type="mesh" mesh="grip_servo" pos="0 0 0" />
+            <geom name="camera" rgba=".15 .19 .24 1" contype="0" conaffinity="0" type="mesh" mesh="camera" pos="0 0 0" />
+            <geom name="J3_min_moving" type="box" size=".00055 .00045 .000415" pos="0.00522239392 -0.015778846504 0.015547717775" xyaxes="0 -0.71933980034 -0.69465837046 1 0 0" group="3" contype="0" conaffinity="0" rgba="1 .4 .15 0" />
+            <geom name="J3_max_moving" type="box" size=".00055 .00045 .000415" pos="0.00522239392 -0.020326452833 0.0088056141312" xyaxes="0 -0.37460659342 -0.92718385457 1 0 0" group="3" contype="0" conaffinity="0" rgba="1 .4 .15 0" />
+          </body>
+          <geom name="J2_min_moving" type="box" size=".00055 .00045 .000415" pos="-0.00041647481134 -0.008 0.02214791353" xyaxes="0.99904822158 0 0.043619387365 0 1 -0" group="3" contype="0" conaffinity="0" rgba="1 .4 .15 0" />
+          <geom name="J2_max_moving" type="box" size=".00055 .00045 .000415" pos="0.0061345856071 -0.008 0.021285450064" xyaxes="0.95371695075 0 -0.3007057995 -0 1 0" group="3" contype="0" conaffinity="0" rgba="1 .4 .15 0" />
+          <geom name="J3_min_fixed" type="box" size=".00055 .00045 .000415" pos="0.0278 0.026705301732 -0.23941035594" xyaxes="0 -0.23140331757 0.97285790567 1 0 -0" group="3" contype="0" conaffinity="0" rgba="1 .4 .15 0" />
+          <geom name="J3_max_fixed" type="box" size=".00055 .00045 .000415" pos="0.0278 0.0094969407455 -0.26569732569" xyaxes="0 0.98419560797 0.17708474032 1 0 -0" group="3" contype="0" conaffinity="0" rgba="1 .4 .15 0" />
+        </body>
+        <geom name="J1_min_moving" type="box" size=".00055 .00045 .000415" pos="-0.0051402955 -0.0020934173387 0.022052689832" xyaxes="0 -0.99756405026 -0.069756473744 1 0 0" group="3" contype="0" conaffinity="0" rgba="1 .4 .15 0" />
+        <geom name="J1_max_moving" type="box" size=".00055 .00045 .000415" pos="-0.0051402955 -0.0099108265818 0.019811083803" xyaxes="0 -0.88294759286 -0.46947156279 1 0 0" group="3" contype="0" conaffinity="0" rgba="1 .4 .15 0" />
+        <geom name="J2_min_fixed" type="box" size=".00055 .00045 .000415" pos="-0.08384621539 -0.016693293353 0.015795907632" xyaxes="0.73432250944 0 0.67880074553 0 1 -0" group="3" contype="0" conaffinity="0" rgba="1 .4 .15 0" />
+        <geom name="J2_max_fixed" type="box" size=".00055 .00045 .000415" pos="-0.047783306113 -0.016693293353 -0.008168884696" xyaxes="-0.34136823047 -0 -0.93992964163 -0 1 0" group="3" contype="0" conaffinity="0" rgba="1 .4 .15 0" />
+      </body>
+      <geom name="J1_min_fixed" type="box" size=".00055 .00045 .000415" pos="-0.08673 0.029316153933 0.40449469528" xyaxes="0 0.34184837277 0.93975512238 1 0 -0" group="3" contype="0" conaffinity="0" rgba="1 .4 .15 0" />
+      <geom name="J1_max_fixed" type="box" size=".00055 .00045 .000415" pos="-0.08673 -0.0068704426096 0.3968187459" xyaxes="-0 0.69392739546 -0.72004497765 1 0 0" group="3" contype="0" conaffinity="0" rgba="1 .4 .15 0" />
+    </body>
+  </worldbody>
+  <contact>
+    <pair geom1="J1_min_fixed" geom2="J1_min_moving" condim="1" solref=".003 1" solimp=".98 .995 .001" />
+    <pair geom1="J1_max_fixed" geom2="J1_max_moving" condim="1" solref=".003 1" solimp=".98 .995 .001" />
+    <pair geom1="J2_min_fixed" geom2="J2_min_moving" condim="1" solref=".003 1" solimp=".98 .995 .001" />
+    <pair geom1="J2_max_fixed" geom2="J2_max_moving" condim="1" solref=".003 1" solimp=".98 .995 .001" />
+    <pair geom1="J3_min_fixed" geom2="J3_min_moving" condim="1" solref=".003 1" solimp=".98 .995 .001" />
+    <pair geom1="J3_max_fixed" geom2="J3_max_moving" condim="1" solref=".003 1" solimp=".98 .995 .001" />
+  </contact>
+  <actuator>
+    <motor name="virtual1" joint="J1" />
+    <motor name="virtual2" joint="J2" />
+    <motor name="virtual3" joint="J3" />
+  </actuator>
+</mujoco>
